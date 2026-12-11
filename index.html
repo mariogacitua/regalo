@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPK Studio · Guía del MPK Mini mk3</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-modo="explorar">
+  <header class="barra">
+    <div class="titulo">
+      <strong>MPK Studio</strong>
+      <span>Guía interactiva del MPK Mini mk3</span>
+    </div>
+    <div class="acciones">
+      <a class="btn primario" href="curso.html" style="text-decoration:none">Curso: tu primera canción</a>
+      <a class="btn" href="estudio.html" style="text-decoration:none">Estudio</a>
+      <span id="estado-midi" class="pill">MIDI sin conectar</span>
+      <select id="entrada" hidden aria-label="Entrada MIDI"></select>
+      <button id="btn-midi" class="btn primario">Conectar MIDI</button>
+      <label class="interruptor"><input type="checkbox" id="sonido"> Sonido de prueba</label>
+      <button id="btn-aprender" class="btn">Aprender MIDI</button>
+      <button id="btn-olvidar" class="btn suave" hidden>Borrar asignaciones</button>
+    </div>
+  </header>
+
+  <div id="ayuda-midi" class="ayuda" hidden>
+    Este navegador no permite leer el controlador. Abre este archivo con <b>Google Chrome</b> o <b>Microsoft Edge</b>
+    (en Mac, Safari no soporta Web MIDI). La maqueta y las fichas funcionan igual con el mouse.
+  </div>
+  <div id="aviso" class="aviso" hidden></div>
+
+  <main class="layout">
+    <section class="col-maqueta">
+      <div id="maqueta" class="maqueta-cont"></div>
+      <div class="leyenda">
+        <span>Octava: <b id="octava">0</b></span>
+        <span>Haz clic en cualquier control para ver qué hace. Los pads y teclas también suenan con el mouse si activas el sonido.</span>
+      </div>
+
+      <section class="monitor">
+        <div class="monitor-cab">
+          <h3>Monitor MIDI</h3>
+          <label><input type="checkbox" id="ver-at"> ver aftertouch</label>
+          <button id="btn-limpiar" class="btn suave mini">Limpiar</button>
+        </div>
+        <ul id="log" class="log"></ul>
+      </section>
+    </section>
+
+    <aside class="col-panel">
+      <div class="tabs" role="tablist">
+        <button id="tab-explorar" role="tab" aria-selected="true">Explorar</button>
+        <button id="tab-recorrido" role="tab" aria-selected="false">Recorrido guiado</button>
+      </div>
+
+      <div class="recorrido">
+        <div class="rec-progreso"><div id="rec-barra"></div></div>
+        <div id="rec-num" class="rec-num"></div>
+        <h2 id="rec-titulo"></h2>
+        <p id="rec-texto"></p>
+        <div id="rec-estado" class="rec-estado"></div>
+        <div class="rec-nav">
+          <button id="rec-ant" class="btn">Anterior</button>
+          <button id="rec-sig" class="btn primario">Siguiente</button>
+        </div>
+      </div>
+
+      <label class="seguir"><input type="checkbox" id="seguir" checked> Mostrar la ficha del control que toco en el MPK</label>
+      <article id="ficha" class="ficha"></article>
+    </aside>
+  </main>
+
+  <!-- Orden importa: datos -> MIDI -> mapeo -> vista -> app -->
+  <script src="js/controles.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/mapeo.js"></script>
+  <script src="js/sonido.js"></script>
+  <script src="js/maqueta.js"></script>
+  <script src="js/recorrido.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

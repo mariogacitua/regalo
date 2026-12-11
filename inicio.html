@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPK Studio · Un regalo para ti</title>
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+  <div class="estrellas" aria-hidden="true"></div>
+
+  <main class="escena">
+    <p class="pista" id="pista">Tienes un regalo</p>
+
+    <button class="regalo" id="regalo" aria-label="Abrir el regalo">
+      <span class="brillo" aria-hidden="true"></span>
+      <span class="tapa" aria-hidden="true">
+        <span class="lazo">
+          <span class="ala izq"></span>
+          <span class="ala der"></span>
+          <span class="nudo"></span>
+        </span>
+        <span class="cinta-v"></span>
+      </span>
+      <span class="caja" aria-hidden="true">
+        <span class="cinta-v"></span>
+        <span class="cinta-h"></span>
+      </span>
+      <span class="sombra" aria-hidden="true"></span>
+    </button>
+
+    <p class="invita" id="invita">Haz clic para abrirlo</p>
+
+    <section class="tarjeta" id="tarjeta" aria-live="polite" hidden>
+      <div class="t-logo">🎹</div>
+      <h1>MPK Studio</h1>
+      <p class="t-sub">Tu propio estudio para hacer música con el MPK Mini</p>
+      <blockquote class="dedicatoria" id="dedicatoria" hidden>
+        <span id="ded-texto"></span>
+        <cite id="ded-de" hidden></cite>
+      </blockquote>
+      <nav class="opciones">
+        <a class="opcion destacada" href="curso.html">
+          <span class="o-icono">🎓</span>
+          <b>Curso</b>
+          <small>De cero a tu primera canción, paso a paso.</small>
+        </a>
+        <a class="opcion" href="estudio.html">
+          <span class="o-icono">🎛️</span>
+          <b>Estudio</b>
+          <small>Crea, graba y mezcla tus canciones.</small>
+        </a>
+        <a class="opcion" href="index.html">
+          <span class="o-icono">🔍</span>
+          <b>Guía del MPK</b>
+          <small>Conoce cada pad, tecla y perilla.</small>
+        </a>
+      </nav>
+      <button class="otra-vez" id="otra-vez" type="button">Volver a abrir el regalo</button>
+    </section>
+  </main>
+
+  <script src="js/est/dedicatoria.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

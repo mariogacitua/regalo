@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPK Studio · Estudio</title>
+  <meta name="description" content="Estudio para crear y grabar música con el AKAI MPK Mini mk3, en el navegador.">
+  <link rel="stylesheet" href="css/estudio.css">
+</head>
+<body>
+  <header class="barra-est">
+    <div class="marca">
+      <a href="index.html" title="Guía del MPK">MPK Studio</a>
+      <input id="nombre-proyecto" class="nombre-proyecto" maxlength="60" aria-label="Nombre de la canción" title="Nombre de la canción (haz clic para cambiarlo)">
+      <span id="guardado" class="guardado" title="Todo se guarda solo en este computador">Guardado</span>
+    </div>
+
+    <div class="transporte" role="toolbar" aria-label="Transporte">
+      <button id="t-inicio" class="t-btn" title="Volver al principio (Inicio)">⏮</button>
+      <button id="t-play" class="t-btn t-play" title="Reproducir (barra espaciadora)">▶</button>
+      <button id="t-parar" class="t-btn" title="Parar. Una vez: vuelve a donde empezaste. Dos veces: al principio.">■</button>
+      <button id="t-grabar" class="t-btn t-grabar" title="Grabar en la pista elegida (R)">●</button>
+      <div class="t-pos" title="Compás . tiempo"><b id="t-pos">1 . 1</b><small id="t-seg"></small></div>
+      <label class="t-bpm" title="Tempo: golpes por minuto">BPM <input id="t-bpm" type="number" min="40" max="220"></label>
+      <button id="t-ciclo" class="t-btn t-txt" title="Ciclo: repite la zona amarilla (L)">⟳ Ciclo</button>
+      <button id="t-metro" class="t-btn t-txt" title="Metrónomo (K)">♩ Clic</button>
+      <button id="t-precuenta" class="t-btn t-txt" title="Cuenta de 4 tiempos antes de grabar">1‑2‑3‑4</button>
+    </div>
+
+    <div class="acciones">
+      <span id="estado-midi" class="pill">MPK sin conectar</span>
+      <button id="btn-midi" class="btn primario">Conectar MPK</button>
+      <button id="btn-sonido" class="btn primario">Activar sonido</button>
+      <button id="btn-proyectos" class="btn">Proyectos</button>
+      <button id="btn-exportar" class="btn">Exportar</button>
+      <button id="btn-ayuda" class="btn suave" title="Ayuda">? Ayuda</button>
+    </div>
+  </header>
+
+  <div id="ayuda-midi" class="franja" hidden>
+    Este navegador no puede leer el MPK. Abre esta página con <b>Google Chrome</b> o <b>Microsoft Edge</b> (en Windows y en Mac). Safari no sirve para esto.
+  </div>
+
+  <main class="est-main">
+    <aside id="navegador" class="navegador" aria-label="Sonidos"></aside>
+
+    <section class="centro">
+      <div class="linea-barra">
+        <button id="btn-nueva-pista" class="btn">＋ Pista</button>
+        <button id="btn-deshacer" class="btn suave" title="Deshacer (Ctrl/Cmd + Z)">↶ Deshacer</button>
+        <button id="btn-rehacer" class="btn suave" title="Rehacer (Ctrl/Cmd + Shift + Z)">↷</button>
+        <span class="sep"></span>
+        <label class="campo" title="Al grabar, mueve las notas al cuadro más cercano para que queden a tiempo">Corregir tiempo al grabar
+          <select id="t-cuantizar"><option value="0">No</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0.125">1/32</option></select></label>
+        <label class="campo" title="Cómo se acomodan los clips al moverlos">Mover clips de a
+          <select id="t-ajuste"><option value="4">1 compás</option><option value="1">1 tiempo</option><option value="0.25">1/16</option><option value="0">libre</option></select></label>
+        <span class="sep"></span>
+        <button id="btn-zoom-menos" class="btn suave mini" title="Alejar">−</button>
+        <span class="zoom-txt">Zoom</span>
+        <button id="btn-zoom-mas" class="btn suave mini" title="Acercar">＋</button>
+      </div>
+
+      <div id="linea" class="linea"></div>
+
+      <div id="divisor" class="divisor" title="Arrastra para cambiar el tamaño"></div>
+
+      <div id="panel-inferior" class="panel-inferior">
+        <nav class="panel-tabs">
+          <button data-panel="notas">🎼 Notas</button>
+          <button data-panel="instrumento">🎹 Instrumento</button>
+          <button data-panel="efectos">✨ Efectos</button>
+          <button data-panel="mezclador">🎚 Mezclador</button>
+          <label class="chk escuchar" title="Suena al hacer clic en las notas"><input type="checkbox" id="chk-escuchar" checked> oír al editar</label>
+          <button id="btn-panel" class="btn suave mini" title="Mostrar / ocultar">▾</button>
+        </nav>
+        <div class="panel-cont" data-panel="notas" id="panel-notas"></div>
+        <div class="panel-cont" data-panel="instrumento" id="panel-instrumento" hidden></div>
+        <div class="panel-cont" data-panel="efectos" id="panel-efectos" hidden></div>
+        <div class="panel-cont" data-panel="mezclador" id="panel-mezclador" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div id="perillas" class="perillas" title="Lo que controla cada perilla de tu MPK"></div>
+    <div class="pie-der">
+      <div id="ultimo-mpk" class="ultimo">Toca algo en tu MPK…</div>
+      <div id="consejo" class="consejo"></div>
+    </div>
+  </footer>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+  <dialog id="dlg" class="dialogo"></dialog>
+
+  <!-- Del curso: MIDI, mapeo del controlador y la batería sintetizada -->
+  <script src="js/controles.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/mapeo.js"></script>
+  <script src="js/motor.js"></script>
+  <!-- Estudio (el orden importa) -->
+  <script src="js/est/dedicatoria.js"></script>
+  <script src="js/est/base.js"></script>
+  <script src="js/est/bd.js"></script>
+  <script src="js/est/sintes.js"></script>
+  <script src="js/est/efectos.js"></script>
+  <script src="js/est/proyecto.js"></script>
+  <script src="js/est/biblioteca.js"></script>
+  <script src="js/est/audio.js"></script>
+  <script src="js/est/ui-linea.js"></script>
+  <script src="js/est/ui-editor.js"></script>
+  <script src="js/est/ui-paneles.js"></script>
+  <script src="js/est/ui-app.js"></script>
+</body>
+</html>

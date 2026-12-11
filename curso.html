@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPK Studio · Curso</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/curso.css">
+</head>
+<body class="curso" data-vista="maqueta">
+  <header class="barra">
+    <div class="titulo">
+      <strong>MPK Studio</strong>
+      <span>Curso: de cero a tu primera canción</span>
+    </div>
+    <div class="acciones">
+      <span id="estado-midi" class="pill">MIDI sin conectar</span>
+      <select id="entrada" hidden aria-label="Entrada MIDI"></select>
+      <button id="btn-midi" class="btn primario">Conectar MIDI</button>
+      <button id="btn-sonido" class="btn primario">Activar sonido</button>
+      <a class="btn suave" href="index.html">Guía del controlador</a>
+      <a class="btn" href="estudio.html" title="El estudio completo: pistas ilimitadas, grabación de audio, efectos y mezcla">Estudio completo →</a>
+    </div>
+  </header>
+
+  <div id="ayuda-midi" class="ayuda" hidden>
+    Este navegador no puede leer el controlador. Abre esta página con <b>Google Chrome</b> o <b>Microsoft Edge</b>
+    (en Windows y en Mac). Safari no soporta Web MIDI.
+  </div>
+
+  <main class="curso-layout">
+    <nav class="indice" aria-label="Lecciones">
+      <div class="indice-cab">
+        <div class="progreso-total"><div id="barra-total"></div></div>
+        <span id="texto-total"></span>
+      </div>
+      <ol id="lista-lecciones"></ol>
+      <button id="btn-reiniciar" class="btn suave mini">Reiniciar progreso</button>
+    </nav>
+
+    <section class="contenido">
+      <article class="leccion" id="leccion">
+        <span class="etiqueta" id="l-modulo"></span>
+        <h1 id="l-titulo"></h1>
+        <div class="l-intro" id="l-intro"></div>
+        <div class="l-tareas">
+          <h3>Tu misión</h3>
+          <ul id="l-tareas"></ul>
+        </div>
+        <p class="l-consejo" id="l-consejo"></p>
+        <div class="l-fin" id="l-fin" hidden></div>
+        <div class="l-nav">
+          <button id="l-ant" class="btn">← Anterior</button>
+          <div class="vista-tabs" role="tablist">
+            <button data-vista="maqueta" role="tab">Maqueta</button>
+            <button data-vista="estudio" role="tab">Estudio</button>
+          </div>
+          <button id="l-sig" class="btn">Siguiente →</button>
+        </div>
+      </article>
+
+      <section class="area-maqueta">
+        <div id="maqueta" class="maqueta-cont"></div>
+        <div class="leyenda"><span>Octava: <b id="octava">0</b></span><span id="ultimo">Toca algo en tu MPK…</span></div>
+      </section>
+
+      <section class="area-estudio" id="estudio"></section>
+      <p class="atajos">Atajos: <b>barra espaciadora</b> = reproducir / parar · <b>R</b> = grabar</p>
+    </section>
+  </main>
+
+  <div id="celebra" class="celebra" hidden></div>
+
+  <!-- Orden importa: datos -> MIDI -> mapeo -> audio -> vista -> curso -->
+  <script src="js/controles.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/mapeo.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/estudio.js"></script>
+  <script src="js/maqueta.js"></script>
+  <script src="js/lecciones.js"></script>
+  <script src="js/curso.js"></script>
+</body>
+</html>
