@@ -187,6 +187,7 @@
 
   function mostrarTarjeta() {
     ponerDedicatoria();
+    document.title = 'MPK Studio · Un regalo para ti';
     escena.classList.add('final');
     tarjeta.hidden = false;
     var primera = tarjeta.querySelector('.opcion');
