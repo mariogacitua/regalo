@@ -55,7 +55,7 @@ body {
   animation: aparece .9s ease-out both;
 }
 .invita {
-  margin: 0; color: var(--texto-2); font-size: 15px;
+  margin: 0; color: var(--texto-2); font-size: 15px; text-align: center;
   animation: aparece .9s .4s ease-out both, late 2s 1.3s ease-in-out infinite;
 }
 @keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
@@ -150,6 +150,23 @@ body {
 }
 @keyframes gira { to { transform: rotate(360deg); } }
 
+/* ================= Todavía cerrado: cuenta regresiva ================= */
+.regalo.cerrado { cursor: not-allowed; }
+.regalo.cerrado:hover .tapa { transform: none; }
+.regalo.todavia-no { animation: no-no .4s ease-in-out; }
+@keyframes no-no {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.cuenta { display: flex; gap: 12px; animation: aparece .9s .2s ease-out both; }
+.cuenta[hidden] { display: none; }
+.c-parte {
+  min-width: 88px; padding: 10px 8px 8px; text-align: center;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 12px;
+}
+.c-parte b { display: block; font-size: 38px; line-height: 1.1; color: var(--oro); font-variant-numeric: tabular-nums; }
+.c-parte small { color: var(--texto-2); font-size: 13px; }
+
 /* ================= Secuencia de apertura ================= */
 .regalo.temblando { animation: tiembla .55s linear both; }
 @keyframes tiembla {
@@ -185,7 +202,7 @@ body {
 .escena.revelado .invita { opacity: 0; transition: opacity .4s; }
 
 /* ================= Tarjeta revelada ================= */
-.escena.final .pista, .escena.final .invita, .escena.final .regalo { display: none; }
+.escena.final .pista, .escena.final .cuenta, .escena.final .invita, .escena.final .regalo { display: none; }
 
 .tarjeta {
   width: min(640px, 100%);

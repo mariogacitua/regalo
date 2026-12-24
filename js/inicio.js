@@ -14,8 +14,10 @@
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Dedicatoria (js/est/dedicatoria.js) ----------
-  var d = (window.EST && window.EST.DEDICATORIA) || {};
-  if (d.texto) {
+  // Se escribe en la página recién al abrir el regalo, no antes.
+  function ponerDedicatoria() {
+    var d = (window.EST && window.EST.DEDICATORIA) || {};
+    if (!d.texto) return;
     document.getElementById('ded-texto').textContent = d.texto;
     if (d.de) {
       var cite = document.getElementById('ded-de');
@@ -23,6 +25,50 @@
       cite.hidden = false;
     }
     document.getElementById('dedicatoria').hidden = false;
+  }
+
+  // ---------- Candado y cuenta regresiva (js/candado.js) ----------
+  var invita = document.getElementById('invita');
+  var cuenta = document.getElementById('cuenta');
+  var reloj = null;
+
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+
+  function cerrar() {
+    regalo.classList.add('cerrado');
+    regalo.setAttribute('aria-disabled', 'true');
+    regalo.setAttribute('aria-label', 'Regalo cerrado: todavía no se puede abrir');
+    invita.textContent = 'Se abre el 24 de diciembre a las 23:59:59 (hora de Chile)';
+    cuenta.hidden = false;
+    pintarCuenta();
+    reloj = setInterval(pintarCuenta, 200);
+    document.addEventListener('visibilitychange', pintarCuenta);
+  }
+
+  function pintarCuenta() {
+    if (!reloj && !window.CANDADO.cerrado()) return;
+    var s = Math.ceil(window.CANDADO.falta() / 1000);
+    if (s <= 0) { desbloquear(); return; }
+    document.getElementById('c-horas').textContent = dos(Math.floor(s / 3600));
+    document.getElementById('c-minutos').textContent = dos(Math.floor(s / 60) % 60);
+    document.getElementById('c-segundos').textContent = dos(s % 60);
+  }
+
+  function desbloquear() {
+    clearInterval(reloj);
+    reloj = null;
+    document.removeEventListener('visibilitychange', pintarCuenta);
+    cuenta.hidden = true;
+    regalo.classList.remove('cerrado', 'todavia-no');
+    regalo.removeAttribute('aria-disabled');
+    regalo.setAttribute('aria-label', 'Abrir el regalo');
+    invita.textContent = '¡Llegó la hora! Haz clic para abrirlo';
+  }
+
+  function todaviaNo() {
+    regalo.classList.remove('todavia-no');
+    void regalo.offsetWidth;
+    regalo.classList.add('todavia-no');
   }
 
   // ---------- Sonidito de apertura ----------
@@ -117,6 +163,7 @@
 
   // ---------- Secuencia ----------
   function abrir() {
+    if (window.CANDADO.cerrado()) { todaviaNo(); return; }
     if (abriendo) return;
     abriendo = true;
     regalo.setAttribute('aria-label', 'Abriendo el regalo');
@@ -139,6 +186,7 @@
   }
 
   function mostrarTarjeta() {
+    ponerDedicatoria();
     escena.classList.add('final');
     tarjeta.hidden = false;
     var primera = tarjeta.querySelector('.opcion');
@@ -161,6 +209,7 @@
     regalo.focus({ preventScroll: true });
   }
 
+  if (window.CANDADO.cerrado()) cerrar();
   regalo.addEventListener('click', abrir);
   document.getElementById('otra-vez').addEventListener('click', reiniciar);
 })();

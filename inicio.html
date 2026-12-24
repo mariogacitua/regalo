@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-regalo>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,13 @@
       <span class="sombra" aria-hidden="true"></span>
     </button>
 
-    <p class="invita" id="invita">Haz clic para abrirlo</p>
+    <div class="cuenta" id="cuenta" role="timer" aria-label="Tiempo que falta para abrir el regalo" hidden>
+      <span class="c-parte"><b id="c-horas">00</b><small>horas</small></span>
+      <span class="c-parte"><b id="c-minutos">00</b><small>minutos</small></span>
+      <span class="c-parte"><b id="c-segundos">00</b><small>segundos</small></span>
+    </div>
+
+    <p class="invita" id="invita" aria-live="polite">Haz clic para abrirlo</p>
 
     <section class="tarjeta" id="tarjeta" aria-live="polite" hidden>
       <div class="t-logo">🎹</div>
@@ -61,6 +67,7 @@
     </section>
   </main>
 
+  <script src="js/candado.js"></script>
   <script src="js/est/dedicatoria.js"></script>
   <script src="js/inicio.js"></script>
 </body>

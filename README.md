@@ -9,6 +9,9 @@ Una caja de regalo animada: al hacer clic tiembla, salta la tapa, sale luz y con
 la tarjeta con la dedicatoria (la misma de `js/est/dedicatoria.js`) y tres caminos: Curso, Estudio y Guía del MPK.
 Los lanzadores (`iniciar-mac.command` / `iniciar-windows.bat`) abren esta página.
 
+El regalo no se abre antes del 24 de diciembre de 2026 a las 23:59:59 (hora de Chile): hasta entonces muestra una
+cuenta regresiva, y Curso, Estudio y Guía llevan de vuelta al regalo. La hora está en `js/candado.js`.
+
 ## Estudio completo (`estudio.html`)
 
 Para crear y grabar música con el MPK después del curso. Todo en español y pensado para quien empieza.
@@ -98,6 +101,7 @@ js/controles.js     textos de cada control + mapeo MIDI de fábrica  ← para co
 js/midi.js          acceso Web MIDI y eventos normalizados          ← el futuro motor de audio se suscribe aquí
 js/mapeo.js         evento MIDI → control físico (+ lo aprendido)
 js/sonido.js        sonido de prueba (se reemplazará por Tone.js)
+js/candado.js       hora en que se puede abrir el regalo
 js/maqueta.js       dibujo y animación de la maqueta
 js/recorrido.js     pasos del recorrido guiado
 js/app.js           une todo (guía)
