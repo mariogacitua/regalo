@@ -412,8 +412,8 @@ window.EST = window.EST || {};
     dialogo(
       '<div class="bienvenida">' +
         '<div class="b-logo">🎹</div>' +
-        '<h2>¡Bienvenido a tu estudio!</h2>' +
-        (d.texto ? '<blockquote class="dedicatoria">' + E.esc(d.texto).replace(/\n/g, '<br>') + (d.de ? '<cite>— ' + E.esc(d.de) + '</cite>' : '') + '</blockquote>' : '') +
+        '<h2>¡Bienvenida a tu estudio!</h2>' +
+        (d.texto ? '<blockquote class="dedicatoria">' + E.esc(d.texto).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>') + (d.de ? '<cite>— ' + E.esc(d.de) + '</cite>' : '') + '</blockquote>' : '') +
         '<p>Aquí creas canciones completas con tu MPK Mini: graba ritmos con los pads, bajos y melodías con las teclas, ' +
         'tu voz o tu guitarra con un micrófono. Luego mezcla, ponle efectos y exporta tu canción.</p>' +
         '<h4>¿Cómo quieres empezar?</h4>' + tarjetasInicio() +
@@ -678,7 +678,7 @@ window.EST = window.EST || {};
     E.biblioteca.lista();
     E.proyecto.abrirUltimo().then(function (p) {
       if (!p) { E.proyecto.plantillaSinGuardar('techno'); dialogoBienvenida(); }
-      else aviso('Bienvenido de vuelta. Abrí "' + p.nombre + '".', 'info');
+      else aviso('Bienvenida de vuelta. Abrí "' + p.nombre + '".', 'info');
       app.seleccionarPista(app.pistaSel() && app.pistaSel().id);
       pintarTransporte(); pintarSonido();
       requestAnimationFrame(animar);

@@ -225,8 +225,9 @@ body {
 .dedicatoria {
   margin: 0 auto 22px; max-width: 520px; padding: 16px 20px;
   border-left: 3px solid var(--oro); border-radius: 0 10px 10px 0;
-  background: #ffd84d0d; text-align: left; font-size: 17px; white-space: pre-line;
+  background: #ffd84d0d; text-align: left; font-size: 17px;
 }
+#ded-texto { white-space: pre-line; }
 .dedicatoria cite { display: block; margin-top: 8px; color: var(--oro); font-style: normal; font-weight: 600; text-align: right; }
 
 .opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }

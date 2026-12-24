@@ -21,7 +21,7 @@ window.MPK = window.MPK || {};
 
   MPK.RECORRIDO = [
     {
-      titulo: 'Bienvenido a tu MPK Mini mk3',
+      titulo: 'Bienvenida a tu MPK Mini mk3',
       resaltar: null,
       texto: 'Este recorrido te muestra cada parte del controlador. Si está conectado y diste permiso MIDI, ' +
              'cada paso se marca solo cuando lo haces de verdad. Puedes hacer clic en cualquier control de la maqueta para ver su ficha.',

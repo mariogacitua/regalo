@@ -18,7 +18,14 @@
   function ponerDedicatoria() {
     var d = (window.EST && window.EST.DEDICATORIA) || {};
     if (!d.texto) return;
-    document.getElementById('ded-texto').textContent = d.texto;
+    var texto = document.getElementById('ded-texto');
+    texto.textContent = '';
+    d.texto.split('**').forEach(function (trozo, i) {
+      // los trozos impares van entre ** y **: negrita
+      var nodo = document.createElement(i % 2 ? 'b' : 'span');
+      nodo.textContent = trozo;
+      texto.appendChild(nodo);
+    });
     if (d.de) {
       var cite = document.getElementById('ded-de');
       cite.textContent = '— ' + d.de;

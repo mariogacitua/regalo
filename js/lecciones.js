@@ -72,7 +72,7 @@ window.MPK = window.MPK || {};
       titulo: 'Conecta tu MPK',
       vista: 'maqueta',
       intro:
-        '<p>Bienvenido. En este curso vas a aprender a usar tu <b>AKAI MPK Mini mk3</b> desde cero y vas a terminar con <b>tu primera canción grabada</b> en un archivo que puedes escuchar en cualquier lado.</p>' +
+        '<p>Bienvenida. En este curso vas a aprender a usar tu <b>AKAI MPK Mini mk3</b> desde cero y vas a terminar con <b>tu primera canción grabada</b> en un archivo que puedes escuchar en cualquier lado.</p>' +
         '<p>El MPK no tiene sonidos propios: es un <b>controlador MIDI</b>. Cuando tocas algo, le manda un mensaje al computador ("tocaste la nota Do con esta fuerza") y el software es el que suena. Aquí ese software es esta página.</p>' +
         '<ol><li>Conecta el MPK con el cable USB. Se enciende solo.</li>' +
         '<li>Usa <b>Google Chrome</b> o <b>Microsoft Edge</b> (en Windows y en Mac). Safari no sirve.</li>' +
