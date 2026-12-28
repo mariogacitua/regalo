@@ -5,12 +5,9 @@ Corre 100 % local en Mac y Windows, sin instalar nada y sin internet.
 
 ## Página de inicio (`inicio.html`)
 
-Una caja de regalo animada: al hacer clic tiembla, salta la tapa, sale luz y confeti con un sonidito, y aparece
-la tarjeta con la dedicatoria (la misma de `js/est/dedicatoria.js`) y tres caminos: Curso, Estudio y Guía del MPK.
+Cuatro tarjetas para entrar a cada parte: Curso, Teoría, Estudio y Guía del MPK. Al pie, un ícono pequeño de sobre
+abre la nota (la dedicatoria de `js/est/dedicatoria.js`). Si la nota queda vacía, el ícono no aparece.
 Los lanzadores (`iniciar-mac.command` / `iniciar-windows.bat`) abren esta página.
-
-El regalo no se abre antes del 24 de diciembre de 2026 a las 23:59:59 (hora de Chile): hasta entonces muestra una
-cuenta regresiva, y Curso, Estudio y Guía llevan de vuelta al regalo. La hora está en `js/candado.js`.
 
 ## Estudio completo (`estudio.html`)
 
@@ -30,7 +27,7 @@ Para crear y grabar música con el MPK después del curso. Todo en español y pe
   para llevarlo a otro computador. Abre también el `.mpk.json` del curso.
 - **Traer la canción del curso** (y los samples de sus pads) con un clic en la bienvenida.
 - **Exportar**: WAV de la canción o del ciclo, cada pista por separado, MIDI y el proyecto completo.
-- **Dedicatoria**: escribe un mensaje en `js/est/dedicatoria.js` y aparecerá en la bienvenida.
+- **Dedicatoria**: escribe un mensaje en `js/est/dedicatoria.js` y aparecerá en la bienvenida y en la nota de la página de inicio.
 
 Atajos: espacio (reproducir/parar), R (grabar), L (ciclo), K (metrónomo), Ctrl/Cmd+Z (deshacer), Ctrl/Cmd+D (duplicar clip),
 Supr (borrar), 1–4 (paneles).
@@ -92,8 +89,8 @@ Maqueta del MPK Mini mk3 que reacciona en vivo a tu controlador real y explica c
 Si el navegador no muestra el permiso al abrir el archivo directamente, usa el lanzador,
 que sirve la carpeta en `http://localhost:8765`:
 
-- Mac: doble clic en `iniciar-mac.command` (abre la página del regalo)
-- Windows: doble clic en `iniciar-windows.bat` (abre la página del regalo)
+- Mac: doble clic en `iniciar-mac.command` (abre la página de inicio)
+- Windows: doble clic en `iniciar-windows.bat` (abre la página de inicio)
 
 (Ambos necesitan Python 3 instalado.)
 
@@ -117,7 +114,6 @@ js/controles.js     textos de cada control + mapeo MIDI de fábrica  ← para co
 js/midi.js          acceso Web MIDI y eventos normalizados          ← el futuro motor de audio se suscribe aquí
 js/mapeo.js         evento MIDI → control físico (+ lo aprendido)
 js/sonido.js        sonido de prueba (se reemplazará por Tone.js)
-js/candado.js       hora en que se puede abrir el regalo
 js/maqueta.js       dibujo y animación de la maqueta
 js/recorrido.js     pasos del recorrido guiado
 js/app.js           une todo (guía)
