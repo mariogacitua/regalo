@@ -144,19 +144,27 @@
   function titulo(caja, t, p) { caja.appendChild(el('h1', '', t)); if (p) { var e = el('p', 'texto'); vivo(e, p); caja.appendChild(e); } }
 
   // Fila de botones donde suena uno a la vez. alOir(i) se llama al empezar cada uno.
-  function sonidos(caja, ops, alOir) {
+  function sonidos(caja, ops, alOir, D) {
+    D = D || {};
+    var gr = null, luces = null;
     var fila = el('div', 'opciones-s'), bs = [], sonando = -1;
-    function parar() { A.parar(); sonando = -1; bs.forEach(function (b) { b.classList.remove('on'); b.firstChild.textContent = '▶'; }); }
+    function parar() { A.parar(); sonando = -1; bs.forEach(function (b) { b.classList.remove('on'); b.firstChild.textContent = '▶'; }); if (gr) gr.paso(-1); if (luces) luces.paso(-1); }
     function tocar(i) {
       var era = sonando === i; parar(); if (era) return;
       sonando = i; bs[i].classList.add('on', 'oida'); bs[i].firstChild.textContent = '■';
-      A.tocar(ops[i].s, { corte: parar }); alOir(i);
+      A.tocar(ops[i].s, { corte: parar, paso: function (n) { if (gr) gr.paso(n); if (luces) luces.paso(n); } });
+      if (gr) gr.poner(ops[i].s.p); alOir(i);
     }
     ops.forEach(function (o, i) {
       var b = el('button', 'sonido', null, { type: 'button' }); b.appendChild(el('span', 's-ic', '▶', { 'aria-hidden': 'true' })); b.appendChild(el('span', '', o.e));
       b.addEventListener('click', function () { tocar(i); }); bs.push(b); fila.appendChild(b);
     });
     caja.appendChild(fila);
+    if (D.grilla) { gr = T.grilla(caja, D.grilla); gr.poner(ops[0].s.p); }
+    if (D.numeros) {
+      var N = el('div', 'numeros', null, { 'aria-hidden': 'true' }); for (var k = 1; k < 5; k++) N.appendChild(el('span', '', k)); caja.appendChild(N);
+      luces = { paso: function (n) { for (var j = 0; j < 4; j++) N.children[j].className = n >= 0 && Math.floor(n % 16 / 4) === j ? 'on' : ''; } };
+    }
     return { tocar: tocar, actual: function () { return sonando; } };
   }
 
@@ -166,7 +174,7 @@
     var s = sonidos(caja, D.ops, function (i) {
       vivo(nota, D.ops[i].n); oidas[i] = 1;
       if (Object.keys(oidas).length === D.ops.length) listo('Los escuchaste todos.');
-    });
+    }, D);
     nota = el('p', 'nota-s', 'Toca cada botón y compara.', { 'aria-live': 'polite' }); caja.appendChild(nota);
     vista = T.crearVista(caja, D.vista);
     alEspacio = function () { var a = s.actual(); s.tocar(a >= 0 ? a : 0); };
@@ -189,6 +197,7 @@
     var fila = el('div', 'respuestas'), por = el('p', 'nota-s', 'Escucha las veces que quieras. No hay puntaje.', { 'aria-live': 'polite' });
     var bs = D.ops.map(function (o, i) {
       var b = el('button', 'respuesta', /^[AB]$/.test(o) ? 'Es ' + o : o, { type: 'button' });
+      if (D.dibujos) { var g = T.grilla(b, [['k', '']]); g.poner({ k: D.dibujos[i] }); }
       b.addEventListener('click', function () {
         if (resuelta) return;
         if (i === D.ok) { resuelta = true; b.classList.add('bien'); vivo(por, D.por); alAcertar(); }

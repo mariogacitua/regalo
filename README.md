@@ -40,7 +40,7 @@ hosting con HTTPS. Necesita Chrome o Edge (Web MIDI). Para grabar audio el naveg
 
 ## Teoría para hacer música electrónica (`teoria.html`)
 
-35 lecciones muy cortas en 7 módulos: los sonidos, ritmo, notas, acordes y melodía, sonido, mezcla y canción.
+36 lecciones muy cortas en 7 módulos: los sonidos, ritmo, notas, acordes y melodía, sonido, mezcla y canción.
 Todas tienen los mismos 4 pasos (Escucha, Toca, Adivina, Te llevas) y una sola idea.
 Se guarda en el paso exacto. Funciona con mouse o teclado del computador, y con el MPK si está conectado.
 Incluye un repaso de 3 preguntas y un diccionario con las palabras de las lecciones hechas.

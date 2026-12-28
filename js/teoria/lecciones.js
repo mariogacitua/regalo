@@ -5,6 +5,7 @@
  * Todas las lecciones tienen los mismos 4 pasos, siempre en el mismo orden:
  *   escucha  { p, ops: [{ e: etiqueta, n: qué notar, s: escena }] }
  *   toca     { p, tipo: 'pasos' | 'perillas' | 'teclado' | 'capas' | 'linea', ... , bien: texto al lograrlo }
+ *            opcionales: numeros: true (cuenta 1 2 3 4), grilla: [[pista, nombre]] (muestra el patrón)
  *   adivina  { q, s: escena  o  suenan: [{ e, s }], ops: [textos], ok: índice, por: explicación }
  *   lleva    { frase, palabras: [[término, definición]], estudio: dónde se usa en el Estudio }
  *
@@ -73,7 +74,7 @@ window.TEO = window.TEO || {};
             { e: 'Con más sonidos', n: 'Sigue ahí, debajo de todo. Marca el paso.', s: { bpm: 124, compases: 4, p: TODO, fx: FX_TODO } }] },
           toca: { p: 'Toca el kick 8 veces. No tiene que quedar perfecto: solo conoce el sonido.', tipo: 'golpes', pads: [['kick', 'Kick', 'tum']], veces: 8, bien: 'Ese es el kick. Lo vas a encontrar en casi toda la música electrónica.' },
           adivina: { q: '¿En cuál de los dos suena el "tum" del kick?', suenan: [{ e: 'A', s: esc({ hatA: OFF, hat: H8 }) }, { e: 'B', s: esc({ kick: KICK, hatA: OFF }) }], ops: ['A', 'B'], ok: 1, por: 'En B está el golpe grueso. En A solo hay sonidos finitos.' },
-          lleva: { frase: 'El kick es el "tum" grueso que marca el paso.', palabras: [['Kick', 'El golpe grueso que marca el paso. También: bombo.']], estudio: 'En el MPK, el kick es el pad 1: abajo a la izquierda.' }
+          lleva: { frase: 'El kick es el "tum" grueso que marca el paso.', palabras: [['Kick', 'El golpe grueso que marca el paso. También: bombo.'], ['¿Kick y beat son lo mismo?', 'No. El kick es un sonido. Beat es el ritmo completo, o cada golpe del pulso.']], estudio: 'En el MPK, el kick es el pad 1: abajo a la izquierda.' }
         },
         {
           id: 'clap-hat', t: 'Clap y hat: "pa" y "tss"',
@@ -125,7 +126,7 @@ window.TEO = window.TEO || {};
       l: [
         {
           id: 'pulso', t: 'El pulso y los BPM',
-          escucha: { p: 'Toda la música electrónica camina sobre un golpe parejo: el pulso. Lo único que cambia aquí es qué tan rápido va.', ops: [
+          escucha: { p: 'El pulso, o beat, es el golpe parejo que sigues con el pie. Aquí lo marca el kick, pero podría marcarlo otro sonido. Escucha qué tan rápido va.', ops: [
             { e: 'Lento', n: '90 golpes por minuto. Para caminar con calma.', s: esc({ kick: KICK }, { bpm: 90 }) },
             { e: 'Medio', n: '124 golpes por minuto. Cómodo para bailar.', s: esc({ kick: KICK }, { bpm: 124 }) },
             { e: 'Rápido', n: '174 golpes por minuto. Mucha energía.', s: esc({ kick: KICK }, { bpm: 174 }) }] },
@@ -133,64 +134,70 @@ window.TEO = window.TEO || {};
             s: esc({ kick: KICK, hatA: OFF }), controles: [{ k: 'bpm', e: 'Tempo', min: 80, max: 180, paso: 1, def: 124, f: bpm }], bien: 'El mismo ritmo se siente distinto solo por la velocidad.' },
           adivina: { q: '¿Cuál de los dos va más rápido?', suenan: [{ e: 'A', s: esc({ kick: KICK, hatA: OFF }, { bpm: 138 }) }, { e: 'B', s: esc({ kick: KICK, hatA: OFF }, { bpm: 118 }) }],
             ops: ['A es más rápido', 'B es más rápido'], ok: 0, por: 'A va a 138 BPM y B a 118.' },
-          lleva: { frase: 'El pulso es el golpe parejo. Los BPM dicen qué tan rápido va.', palabras: [['Pulso', 'El golpe parejo que marcas con el pie.'], ['BPM', 'Golpes por minuto: la velocidad de la canción.']], estudio: 'La casilla BPM está arriba, junto a los botones de reproducir.' }
+          lleva: { frase: 'El pulso es el golpe parejo. Los BPM dicen qué tan rápido va.', palabras: [['Pulso', 'El golpe parejo que marcas con el pie.'], ['Beat', 'Puede ser cada golpe del pulso o un ritmo completo: "hice un beat".'], ['BPM', 'Golpes por minuto: la velocidad de la canción.']], estudio: 'La casilla BPM está arriba, junto a los botones de reproducir.' }
         },
         {
-          id: 'compas', t: 'Contar de a cuatro',
-          escucha: { p: 'Los golpes se agrupan de a 4. Cada grupo se llama compás. Cuenta en voz alta: 1, 2, 3, 4.', ops: [
-            { e: 'Un compás', n: 'El clic más agudo es el 1. El kick va con los cuatro.', s: esc({ clic: CLIC, kick: KICK }) },
-            { e: 'Cuatro compases', n: 'Cada 4 compases suena un platillo largo: ahí empieza otra vuelta.', s: esc({ clic: CLIC, kick: KICK, ride: 'x' + '.'.repeat(63) }, { compases: 4 }) }] },
-          toca: { p: 'La electrónica cambia cada 4, 8 o 16 compases. Salta entre las partes: cada una dura 4 compases y suma algo.', tipo: 'linea', meta: 3,
-            s: { bpm: 130, compases: 4, p: TODO, fx: FX_TODO, repite: true, secciones: [
-              { nombre: '1 al 4', compases: 4, on: ['kick'] }, { nombre: '5 al 8', compases: 4, on: ['kick', 'hatA', 'clap'] },
-              { nombre: '9 al 12', compases: 4, on: ['kick', 'hatA', 'clap', 'bajo'] }, { nombre: '13 al 16', compases: 4, on: ['kick', 'hatA', 'clap', 'bajo', 'acordes'] }] },
-            bien: 'Tu oído ya espera el cambio justo cuando llega.' },
-          adivina: { q: 'Escucha el clap, el aplauso. ¿Cada cuántos kicks aparece?', s: esc({ kick: KICK, clap: '............x.x.' }),
-            ops: ['Cada 2 kicks', 'Cada 4 kicks', 'Cada 8 kicks'], ok: 1, por: 'Suena una vez por compás: tum, tum, tum, tum-papá.' },
-          lleva: { frase: 'Cuatro golpes son un compás. Los cambios llegan cada 4, 8 o 16 compases.', palabras: [['Compás', 'Un grupo de 4 golpes.'], ['Frase', 'Un grupo de compases, casi siempre 4, 8 o 16.']], estudio: 'La línea de tiempo está numerada en compases.' }
+          id: 'compas', t: 'Contar 1, 2, 3, 4',
+          escucha: { p: 'En esta música los golpes se cuentan de a 4: 1, 2, 3, 4, y de nuevo 1. Cada vuelta de 4 se llama compás.', numeros: true, ops: [
+            { e: 'Solo el conteo', n: 'El clic más agudo es el 1. Cuenta en voz alta con los números.', s: esc({ clic: CLIC }, { bpm: 100 }) },
+            { e: 'Con kick', n: 'Un "tum" en cada número: 1, 2, 3, 4.', s: esc({ clic: CLIC, kick: KICK }, { bpm: 100 }) },
+            { e: 'Con clap', n: 'El "pa" cae en el 2 y en el 4.', s: esc({ clic: CLIC, kick: KICK, clap: CLAP }, { bpm: 100 }) }] },
+          toca: { p: 'Pon el conteo y toca el kick 8 veces siguiendo los números. Si te corres un poco, no pasa nada.', tipo: 'golpes', pads: [['kick', 'Kick', 'tum']], veces: 8, boton: 'Poner el conteo', s: esc({ clic: CLIC, hat: H8 }, { bpm: 92, fx: { 'vol.hat': 0.4 } }), bien: 'Tocaste dos compases: dos vueltas de 1, 2, 3, 4.' },
+          adivina: { q: 'Cuenta 1, 2, 3, 4 con el kick. ¿En qué número suena el "pa" del clap?', s: esc({ clic: 'X...............', kick: KICK, clap: '............x...' }, { bpm: 100 }), ops: ['En el 1', 'En el 2', 'En el 4'], ok: 2, por: 'Tum, tum, tum, tum-pa: en el 4. El clic te marca el 1.' },
+          lleva: { frase: 'Un compás es una vuelta de 1, 2, 3, 4.', palabras: [['Compás', 'Una vuelta de 4 golpes: 1, 2, 3, 4.'], ['4/4', 'Se lee "cuatro cuartos". Quiere decir que cada compás tiene 4 golpes.']], estudio: 'Los números de arriba, en la línea de tiempo, cuentan los compases.' }
         },
         {
-          id: 'rejilla', t: 'La rejilla de 16 pasos',
-          escucha: { p: 'Un compás se divide en 16 casillas. Llenar más casillas da más velocidad, aunque los BPM no cambien.', ops: [
-            { e: '4 golpes', n: 'El hat suena junto con cada kick.', s: esc({ kick: KICK, hat: KICK }) },
-            { e: '8 golpes', n: 'Dos hats por cada kick.', s: esc({ kick: KICK, hat: H8 }) },
-            { e: '16 golpes', n: 'Todas las casillas llenas: cuatro hats por cada kick.', s: esc({ kick: KICK, hat: 'x'.repeat(16) }) }] },
-          toca: { p: 'Cada cuadrito es una casilla, de izquierda a derecha. Pon el kick en las casillas con borde punteado.', tipo: 'pasos',
-            filas: [['kick', 'Kick']], meta: { kick: KICK }, s: esc({ kick: '', hatA: OFF }), bien: 'Un kick en cada golpe: el ritmo más famoso de la electrónica.' },
+          id: 'leer-rejilla', t: 'Cómo leer la grilla',
+          escucha: { p: 'Esta fila es un compás dibujado. Cuadrito pintado: suena. Vacío: silencio. La luz avanza hacia la derecha y vuelve a empezar.', grilla: [['kick', 'Kick'], ['clap', 'Clap']], ops: [
+            { e: 'Un golpe', n: 'Un solo cuadrito pintado, debajo del 1.', s: esc({ kick: 'x...............', clap: '' }, { bpm: 90 }) },
+            { e: 'Cuatro golpes', n: 'Un cuadrito debajo de cada número: 1, 2, 3, 4.', s: esc({ kick: KICK, clap: '' }, { bpm: 90 }) },
+            { e: 'Dos sonidos', n: 'Cada fila es un sonido. Si están uno sobre otro, suenan juntos.', s: esc({ kick: KICK, clap: CLAP }, { bpm: 90 }) }] },
+          toca: { p: 'Pinta 4 cuadritos, donde quieras, y mira cuándo pasa la luz por ellos. Si tocas uno pintado, se borra.', tipo: 'pasos', filas: [['kick', 'Kick']], libre: { kick: { min: 4 } }, s: esc({ kick: '' }, { bpm: 90 }), bien: 'Cada vez que la luz pisa un cuadrito pintado, suena. Eso es todo.' },
+          adivina: { q: 'Cuenta los "tum". ¿Qué dibujo es el que suena?', s: esc({ clic: 'X...............', kick: 'x.......x.......' }, { bpm: 90 }), ops: ['Dibujo 1', 'Dibujo 2'], dibujos: ['x...x...x...x...', 'x.......x.......'], ok: 1, por: 'Suenan 2 golpes por vuelta: uno en el 1 y otro en el 3.' },
+          lleva: { frase: 'La grilla se lee de izquierda a derecha. Pintado suena; vacío es silencio.', palabras: [['Grilla', 'El dibujo de un compás en cuadritos. También: rejilla o secuenciador.'], ['Fila', 'Un sonido. Cada sonido tiene la suya.']], estudio: 'Los bloques de color se llaman clips. Haz doble clic en uno y verás sus notas en una grilla.' }
+        },
+        {
+          id: 'rejilla', t: 'Más cuadritos, más movimiento',
+          escucha: { p: 'La grilla tiene 16 cuadritos: 4 por cada número. Mira cómo el hat llena cada vez más, mientras el kick sigue igual.', grilla: [['hat', 'Hat'], ['kick', 'Kick']], ops: [
+            { e: '4 hats', n: 'El hat suena junto con cada kick.', s: esc({ kick: KICK, hat: KICK }) },
+            { e: '8 hats', n: 'Dos hats por cada kick.', s: esc({ kick: KICK, hat: H8 }) },
+            { e: '16 hats', n: 'Todo pintado: cuatro hats por cada kick.', s: esc({ kick: KICK, hat: 'x'.repeat(16) }) }] },
+          toca: { p: 'Pinta los 4 cuadritos de borde punteado: un kick debajo de cada número.', tipo: 'pasos',
+            filas: [['kick', 'Kick']], meta: { kick: KICK }, s: esc({ kick: '', hatA: OFF }), bien: 'Tum en el 1, 2, 3 y 4: el ritmo más famoso de la electrónica.' },
           adivina: { q: 'Por cada "tum" del kick, ¿cuántos "ts" del hat escuchas?', s: esc({ kick: KICK, hat: H8 }, { bpm: 110 }),
             ops: ['1', '2', '4'], ok: 1, por: 'Uno suena junto al kick y otro en el medio.' },
-          lleva: { frase: 'Un compás son 16 casillas. Hacer un ritmo es elegir cuáles suenan.', palabras: [['Paso', 'Una de las 16 casillas del compás. En los programas aparece como 1/16.'], ['Four on the floor', 'Un kick en cada uno de los 4 golpes.']], estudio: 'Los bloques de color se llaman clips. Haz doble clic en uno y verás su rejilla.' }
+          lleva: { frase: 'Hacer un ritmo es elegir cuáles de los 16 cuadritos suenan.', palabras: [['Paso', 'Un cuadrito de la grilla. En los programas aparece como 1/16.'], ['Four on the floor (4x4)', 'En inglés, "cuatro al piso": un kick en el 1, el 2, el 3 y el 4.']], estudio: 'Parte por aquí: un kick debajo de cada número y encima, lo demás.' }
         },
         {
           id: 'contratiempo', t: 'El contratiempo',
-          escucha: { p: 'Justo en la mitad entre dos kicks hay un hueco. Si pones un hat ahí, la música empieza a rebotar.', ops: [
+          escucha: { p: 'Justo en la mitad entre dos kicks hay un hueco. Si pones un hat ahí, la música empieza a rebotar.', grilla: [['hatA', 'Hat'], ['kick', 'Kick']], ops: [
             { e: 'Hat con el kick', n: 'Suenan juntos: queda plano.', s: esc({ kick: KICK, hatA: KICK }) },
             { e: 'Hat en el hueco', n: 'Se turnan: "tum, tss, tum, tss".', s: esc({ kick: KICK, hatA: OFF }) }] },
-          toca: { p: 'Pon el hat abierto, el "tsss", en las casillas punteadas: justo al medio entre los kicks.', tipo: 'pasos',
+          toca: { p: 'Pon el hat abierto, el "tsss", en los cuadritos punteados: justo al medio entre los kicks.', tipo: 'pasos',
             filas: [['hatA', 'Hat abierto'], ['kick', 'Kick']], fijas: ['kick'], meta: { hatA: OFF }, s: esc({ kick: KICK, hatA: '', clap: CLAP }), bien: 'Tum, tsss, tum, tsss: eso hace bailar a medio mundo.' },
           adivina: { q: 'Aquí hay dos sonidos: el kick ("tum") y el bajo (profundo, con nota). ¿Cómo suenan?', s: esc({ kick: KICK, bajo: bajoOff(33) }), ops: ['Los dos al mismo tiempo', 'Se turnan'], ok: 1, por: 'El kick golpea y el bajo contesta en el hueco, o sea, en el contratiempo.' },
           lleva: { frase: 'El contratiempo es el hueco entre dos golpes. Llenarlo hace rebotar la música.', palabras: [['Contratiempo', 'El punto medio entre dos golpes. En inglés, offbeat.']], estudio: 'Prueba poner ahí el hat abierto o el bajo.' }
         },
         {
           id: 'sincopa', t: 'La síncopa',
-          escucha: { p: 'Cuando un golpe cae donde no lo esperas, el cuerpo reacciona. Eso es síncopa.', ops: [
+          escucha: { p: 'Cuando un golpe cae donde no lo esperas, el cuerpo reacciona. Eso es síncopa.', grilla: [['clap', 'Clap'], ['kick', 'Kick']], ops: [
             { e: 'Todo en su lugar', n: 'El kick suena parejo: tum, tum, tum, tum.', s: esc({ kick: KICK, clap: CLAP, hat: H8 }, { bpm: 132 }) },
             { e: 'Kick corrido', n: 'El kick cae en otros lugares: tum... tum-pa.', s: esc({ kick: 'x.....x...x.....', clap: CLAP, hat: H8 }, { bpm: 132 }) }] },
-          toca: { p: 'El clap ya está puesto. Pon 3 kicks o más, y al menos uno en una casilla oscura. No hay respuesta incorrecta.', tipo: 'pasos',
+          toca: { p: 'El clap ya está puesto. Pon 3 kicks o más, y al menos uno en un cuadrito oscuro, entre los números. No hay respuesta incorrecta.', tipo: 'pasos',
             filas: [['kick', 'Kick'], ['clap', 'Clap']], fijas: ['clap'], libre: { kick: { min: 3, fuera: 1 } }, s: esc({ kick: '', clap: CLAP, hat: H8 }, { bpm: 132 }), bien: 'Tu propio ritmo con síncopa. Cámbialo las veces que quieras.' },
           adivina: { q: '¿En cuál el "tum" del kick cae donde no lo esperas?', suenan: [{ e: 'A', s: esc({ kick: KICK, clap: CLAP, hat: H8 }, { bpm: 132 }) }, { e: 'B', s: esc({ kick: 'x..x......x..x..', clap: CLAP, hat: H8 }, { bpm: 132 }) }],
             ops: ['A', 'B'], ok: 1, por: 'En B el kick no va parejo. Eso es síncopa.' },
-          lleva: { frase: 'Síncopa es acentuar donde no se espera. Es lo que quiebra el ritmo.', palabras: [['Síncopa', 'Un golpe fuerte en un lugar débil del compás.'], ['Breakbeat', 'Ritmo quebrado, sin kick en todos los golpes.']], estudio: 'Mueve un solo kick de casilla y escucha qué pasa.' }
+          lleva: { frase: 'Síncopa es acentuar donde no se espera. Es lo que quiebra el ritmo.', palabras: [['Síncopa', 'Un golpe fuerte en un lugar débil del compás.'], ['Breakbeat', 'Ritmo quebrado, sin kick en todos los golpes.']], estudio: 'Mueve un solo kick de cuadrito y escucha qué pasa.' }
         },
         {
           id: 'swing', t: 'Swing: que no suene a robot',
-          escucha: { p: 'El swing atrasa un poquito una casilla sí y una no. Fíjate en el "ts, ts, ts" del hat.', ops: [
+          escucha: { p: 'El swing atrasa un poquito un cuadrito sí y uno no. Fíjate en el "ts, ts, ts" del hat.', ops: [
             { e: 'Recto', n: 'Exacto como una máquina.', s: esc({ kick: KICK, clap: CLAP, hat: H16 }, { bpm: 120 }) },
             { e: 'Con swing', n: 'Se balancea, camina.', s: esc({ kick: KICK, clap: CLAP, hat: H16 }, { bpm: 120, swing: 0.8 }) }] },
           toca: { p: 'Mueve el swing de lado a lado. Busca el punto donde te den ganas de moverte.', tipo: 'perillas', s: esc({ kick: KICK, clap: CLAP, hat: H16, rim: '...x..x....x..x.' }, { bpm: 122 }),
             controles: [{ k: 'swing', e: 'Swing', min: 0, max: 1, paso: 0.01, def: 0, f: function (x) { return Math.round(50 + x * 16.7) + '%'; } }], bien: '50% es recto. Cerca de 66% ya suena a trote.' },
           adivina: { q: 'Escucha los "ts" del hat. ¿Van parejos o se balancean?', s: esc({ kick: KICK, clap: CLAP, hat: 'x'.repeat(16) }, { bpm: 116, swing: 1 }), ops: ['Parejos, como un reloj', 'Se balancean: tienen swing'], ok: 1, por: 'Van de a pares: uno largo, uno corto.' },
-          lleva: { frase: 'El swing atrasa casillas alternadas para que el ritmo se balancee.', palabras: [['Swing', 'Atraso leve de una casilla por medio.'], ['Groove', 'Las ganas de moverse que da un ritmo.']], estudio: 'La opción Cuantizar corrige tus golpes. Ponla en No y tus pequeños atrasos se quedan: también dan groove.' }
+          lleva: { frase: 'El swing atrasa cuadritos alternados para que el ritmo se balancee.', palabras: [['Swing', 'Atraso leve de un cuadrito por medio.'], ['Groove', 'Las ganas de moverse que da un ritmo.']], estudio: 'La opción Cuantizar corrige tus golpes. Ponla en No y tus pequeños atrasos se quedan: también dan groove.' }
         }
       ]
     },
@@ -277,7 +284,7 @@ window.TEO = window.TEO || {};
             { e: 'Sin bajo', n: 'Falta peso.', s: esc({ kick: KICK, hatA: OFF, acordes: stabs(PROG) }, { compases: 4 }) },
             { e: 'Con bajo', n: 'Ahora hay piso.', s: esc({ kick: KICK, hatA: OFF, acordes: stabs(PROG), bajo: BAJO4 }, { compases: 4 }) },
             { e: 'Bajo rodante', n: 'Tres notas entre cada kick: empuja.', s: esc({ kick: KICK, hatA: OFF, acordes: stabs(PROG), bajo: porCompas([33, 29, 36, 31], function (n) { return notas([1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], n, 0.8); }) }, { compases: 4 }) }] },
-          toca: { p: 'Arma tu línea: pon el bajo en las casillas donde no hay kick. Con 4 o más ya funciona.', tipo: 'pasos', filas: [['bajo', 'Bajo'], ['kick', 'Kick']], fijas: ['kick'], nota: 33, libre: { bajo: { min: 4, evita: [0, 4, 8, 12] } },
+          toca: { p: 'Arma tu línea: pon el bajo en los cuadritos donde no hay kick. Con 4 o más ya funciona.', tipo: 'pasos', filas: [['bajo', 'Bajo'], ['kick', 'Kick']], fijas: ['kick'], nota: 33, libre: { bajo: { min: 4, evita: [0, 4, 8, 12] } },
             s: esc({ kick: KICK, hatA: OFF, bajo: [] }), bien: 'Kick y bajo conversan sin pisarse.' },
           adivina: { q: '¿En cuál el bajo toca más notas entre cada "tum" del kick?', suenan: [{ e: 'A', s: esc({ kick: KICK, bajo: bajoOff(33) }, { bpm: 130 }) }, { e: 'B', s: esc({ kick: KICK, bajo: notas([1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], 33, 0.8) }, { bpm: 130 }) }], ops: ['A', 'B'], ok: 1, por: 'B llena todos los huecos. Se llama bajo rodante.' },
           lleva: { frase: 'El bajo toca la nota principal del acorde y deja espacio al kick.', palabras: [['Línea de bajo', 'La parte más grave con notas. Sostiene los acordes.'], ['Bajo rodante', 'Notas cortas que llenan los huecos entre kicks.']], estudio: 'Prueba Bajo techno o Sub grave en una pista nueva.' }
@@ -443,16 +450,16 @@ window.TEO = window.TEO || {};
           toca: { p: 'Una canción en miniatura. Intro es el comienzo y outro, el final. Escúchala entera o salta entre partes.', tipo: 'linea', meta: 4, s: { bpm: 126, compases: 4, p: m(TODO, { rim: '', riser: [[0, 0, 64]] }), fx: FX_TODO, secciones: [
             { nombre: 'Intro', compases: 4, on: ['kick', 'hatA'], e: 0.3 }, { nombre: 'Subida', compases: 4, on: ['clap', 'hat', 'acordes', 'riser'], e: 0.55, auto: { 'lp.acordes': [0.35, 1] } },
             { nombre: 'Drop', compases: 4, on: ['kick', 'clap', 'hatA', 'hat', 'bajo', 'acordes', 'melodia'], e: 1, auto: { 'lp.acordes': [1, 1] } }, { nombre: 'Break', compases: 4, on: ['acordes', 'melodia'], e: 0.25 },
-            { nombre: 'Drop 2', compases: 4, on: ['kick', 'clap', 'hatA', 'hat', 'bajo', 'acordes', 'melodia'], e: 1 }, { nombre: 'Outro', compases: 4, on: ['kick', 'hatA', 'bajo'], e: 0.35 }] }, bien: 'Ese dibujo de energía es el mapa de muchísimos temas.' },
+            { nombre: 'Drop 2', compases: 4, on: ['kick', 'clap', 'hatA', 'hat', 'bajo', 'acordes', 'melodia'], e: 1 }, { nombre: 'Outro', compases: 4, on: ['kick', 'hatA', 'bajo'], e: 0.35 }] }, bien: 'Cada parte dura 4 compases: cuatro vueltas de 1, 2, 3, 4.' },
           adivina: { q: '¿Es la pausa sin kick o el momento más fuerte?', s: { bpm: 126, compases: 4, p: { acordes: colchon(PROG), melodia: MEL4 }, fx: { 'rev.acordes': 0.6, 'eco.melodia': 0.5, 'vol.melodia': 0.6 } }, ops: ['El momento más fuerte: drop', 'La pausa: break'], ok: 1, por: 'Sin kick ni bajo, puro espacio: es un break.' },
-          lleva: { frase: 'Intro, subida, drop, break, drop, outro: energía que sube y baja.', palabras: [['Drop', 'El momento de máxima energía, cuando vuelve todo.'], ['Break', 'La pausa, casi siempre sin kick.'], ['Subida (build-up)', 'La tensión que lleva al drop.'], ['Intro / outro', 'Comienzo y final, simples para que un DJ pueda mezclar.']], estudio: 'Arrastra los clips en la línea de tiempo para armar estas partes.' }
+          lleva: { frase: 'Intro, subida, drop, break, drop, outro: energía que sube y baja.', palabras: [['Frase', 'Un grupo de compases, casi siempre 4, 8 o 16. Las partes cambian ahí.'], ['Drop', 'El momento de máxima energía, cuando vuelve todo.'], ['Break', 'La pausa, casi siempre sin kick.'], ['Subida (build-up)', 'La tensión que lleva al drop.'], ['Intro / outro', 'Comienzo y final, simples para que un DJ pueda mezclar.']], estudio: 'Arrastra los clips en la línea de tiempo para armar estas partes.' }
         },
         {
           id: 'tension', t: 'Tensión y liberación',
           escucha: { p: 'Un drop pega fuerte por lo que pasa justo antes. Compara la misma llegada con y sin preparación.', ops: [
             { e: 'Sin aviso', n: 'Entra y ya.', s: { bpm: 128, compases: 2, repite: true, p: m(pocas(['clap', 'hatA', 'hat', 'kick']), { bajo: bajoOff(33).concat(mueve(bajoOff(33), 16)), acordes: stabs([Am, Am]) }), fx: FX_TODO, secciones: [{ nombre: '', compases: 2, on: ['acordes'] }, { nombre: '', compases: 2, on: ['kick', 'clap', 'hatA', 'hat', 'bajo', 'acordes'] }] } },
             { e: 'Con tensión', n: 'Un ruido que sube, golpes que se aceleran y un silencio.', s: { bpm: 128, compases: 2, repite: true, p: m(pocas(['hatA', 'hat', 'kick']), { clap: CLAP + CLAP, tom: 'x...x...x...x...x.x.x.x.xxxx....', bajo: bajoOff(33).concat(mueve(bajoOff(33), 16)), acordes: stabs([Am, Am]), riser: [[0, 0, 28]] }), fx: FX_TODO, secciones: [{ nombre: '', compases: 2, on: ['acordes', 'tom', 'riser'], auto: { 'hp.acordes': [0, 0.8] } }, { nombre: '', compases: 2, on: ['kick', 'clap', 'hatA', 'hat', 'bajo', 'acordes'], auto: { 'hp.acordes': [0, 0] } }] } }] },
-          toca: { p: 'Haz un redoble: golpes cada vez más seguidos. Llena las casillas punteadas con el clap.', tipo: 'pasos', filas: [['clap', 'Clap']], meta: { clap: 'x...x...xxxxxxxx' }, s: esc({ clap: '', riser: [[0, 0, 16]], acordes: stabs([Am]) }, { bpm: 128, fx: { 'vol.riser': 0.8 } }), bien: 'Más golpes en menos tiempo: el cuerpo pide el drop.' },
+          toca: { p: 'Haz un redoble: golpes cada vez más seguidos. Llena los cuadritos punteados con el clap.', tipo: 'pasos', filas: [['clap', 'Clap']], meta: { clap: 'x...x...xxxxxxxx' }, s: esc({ clap: '', riser: [[0, 0, 16]], acordes: stabs([Am]) }, { bpm: 128, fx: { 'vol.riser': 0.8 } }), bien: 'Más golpes en menos tiempo: el cuerpo pide el drop.' },
           adivina: { q: 'Algo anuncia que viene un cambio. ¿Qué es?', s: { bpm: 126, compases: 4, p: { kick: KICK, hatA: OFF, riser: [[0, 0, 64]] }, fx: { 'vol.riser': 1.3 } }, ops: ['Golpes cada vez más seguidos', 'Un ruido que sube'], ok: 1, por: 'Se llama riser: ruido que se va poniendo más agudo.' },
           lleva: { frase: 'Primero quita y promete, después entrega. El silencio también cuenta.', palabras: [['Riser', 'Un sonido que sube para anunciar algo.'], ['Redoble', 'Golpes cada vez más seguidos.']], estudio: 'Prueba el sonido FX (subida) o el efecto Filtro antes de un drop.' }
         },
@@ -463,7 +470,7 @@ window.TEO = window.TEO || {};
             { e: 'Techno', n: '120 a 140 BPM. Kick parejo, oscuro, casi sin melodía.', s: esc({ kick: KICK, hatA: OFF, hat: H16, rim: '...x......x.....', bajo: notas([1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], 28, 0.8) }, { bpm: 134, fx: { 'dist.kick': 0.25, 'brillo.bajo': 0.2, 'vol.hat': 0.4, 'eco.rim': 0.7, 'rev.rim': 0.4 } }) },
             { e: 'Dubstep', n: 'Cerca de 140 BPM, pero se siente a la mitad. Bajo con LFO.', s: esc({ kick: 'x.........x.....', clap: '........x.......', hat: 'x..x..x...x..x..', lab: [[0, 33, 7.8], [8, 36, 3.8], [12, 31, 3.8]] }, { bpm: 140, fx: { corte: 0.35, reso: 0.3, lfo: 0.8, lfoVel: 3, 'rev.clap': 0.3 } }) },
             { e: 'Drum and bass', n: '160 a 180 BPM. Ritmo quebrado y bajo largo.', s: esc({ kick: 'x.........x.....', clap: '....x.......x...', hat: 'x.xox.xox.xox.xo', bajo: [[0, 33, 9], [10, 36, 5]] }, { bpm: 174, fx: { 'brillo.bajo': 0.25 } }) }] },
-          toca: { p: 'Arma el ritmo base del drum and bass. Llena las casillas punteadas de cada fila.', tipo: 'pasos', filas: [['clap', 'Clap'], ['kick', 'Kick']], meta: { kick: 'x.........x.....', clap: CLAP }, s: esc({ kick: '', clap: '', hat: 'x.xox.xox.xox.xo', bajo: [[0, 33, 9], [10, 36, 5]] }, { bpm: 174, fx: { 'brillo.bajo': 0.25 } }), bien: 'Con 4 golpes ya armaste un género.' },
+          toca: { p: 'Arma el ritmo base del drum and bass. Llena los cuadritos punteados de cada fila.', tipo: 'pasos', filas: [['clap', 'Clap'], ['kick', 'Kick']], meta: { kick: 'x.........x.....', clap: CLAP }, s: esc({ kick: '', clap: '', hat: 'x.xox.xox.xox.xo', bajo: [[0, 33, 9], [10, 36, 5]] }, { bpm: 174, fx: { 'brillo.bajo': 0.25 } }), bien: 'Con 4 golpes ya armaste un género.' },
           adivina: { q: 'Es rápido y el kick no va parejo. ¿Qué género es?', s: esc({ kick: 'x.........x.....', clap: '....x.......x...', hat: 'xoxoxoxoxoxoxoxo', ride: 'x...............', bajo: [[0, 31, 6], [8, 34, 7]] }, { bpm: 172, fx: { 'brillo.bajo': 0.3 } }), ops: ['House', 'Techno', 'Drum and bass'], ok: 2, por: 'Va a 172 BPM y el ritmo está quebrado.' },
           lleva: { frase: 'Un género es una combinación de BPM, ritmo y sonidos. Puedes mezclarlos.', palabras: [['House', 'Kick parejo, 115 a 130 BPM, cálido.'], ['Techno', 'Kick parejo, 120 a 140 BPM, hipnótico.'], ['Dubstep', 'Cerca de 140 BPM con sensación de mitad de velocidad.'], ['Drum and bass', 'Ritmo quebrado, 160 a 180 BPM.']], estudio: 'Elige un género, pon sus BPM y parte por el kick.' }
         }

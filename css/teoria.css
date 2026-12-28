@@ -80,8 +80,8 @@
 .play { min-height: 52px; min-width: 150px; padding: 10px 22px; border-radius: 26px; font-size: 17px; font-weight: 700; cursor: pointer; background: var(--texto); color: #14161a; border: 0; display: flex; gap: 10px; align-items: center; justify-content: center; }
 .play.on { background: var(--panel-2); color: var(--texto); box-shadow: inset 0 0 0 2px var(--mod); }
 .luces { display: flex; gap: 8px; }
-.luces i { width: 14px; height: 14px; border-radius: 50%; background: var(--panel-2); }
-.luces i.on { background: var(--mod); }
+.luces i { width: 28px; height: 28px; border-radius: 50%; background: var(--panel-2); color: var(--texto-2); font: 700 14px/28px system-ui, sans-serif; text-align: center; }
+.luces i.on { background: var(--mod); color: #14161a; }
 .vista { display: block; width: 100%; height: 130px; background: var(--panel); border-radius: 12px; margin: 16px 0; }
 
 .rejilla { display: flex; flex-direction: column; gap: 14px; }
@@ -162,3 +162,24 @@
 .golpe.hecho { border-color: var(--ok); }
 .golpe.on { background: var(--mod); color: #14161a; }
 .golpe.on span { color: inherit; }
+
+/* ----- Leer la grilla ----- */
+.r-numeros { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; margin-bottom: 4px; font-weight: 700; color: var(--texto-2); text-align: center; }
+.rejilla.mira { margin-top: 20px; }
+.mira .celda { height: 34px; cursor: inherit; display: block; }
+.leyenda-v { color: var(--texto-2); font-size: 15px; margin: 14px 0 0 !important; }
+.vista + .leyenda-v { margin: -6px 0 16px !important; }
+.respuesta .rejilla.mira { margin-top: 10px; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.numeros span { padding: 14px 0; border-radius: 14px; background: var(--panel); text-align: center; font-size: 34px; font-weight: 700; color: var(--texto-2); }
+.numeros span.on { background: var(--mod); color: #14161a; }
+@media (max-width: 620px) {
+  /* 16 en una sola fila para que se lea de corrido */
+  .r-pasos { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+  .r-numeros { gap: 3px; }
+  .celda { border-radius: 4px; border-width: 1px; }
+  .luces { gap: 5px; }
+}
+.respuesta :is(.r-pasos, .r-numeros) { gap: 2px; }
+.respuesta .r-numeros { color: inherit; }
+.respuesta .celda { border-radius: 3px; }

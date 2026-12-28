@@ -29,7 +29,7 @@ window.TEO = window.TEO || {};
     var fila = el('div', 'play-fila'), b = el('button', 'play', null, { type: 'button' }), ic = el('span', 'play-ic', '▶', { 'aria-hidden': 'true' }), tx = el('span', '', texto || 'Escuchar');
     b.appendChild(ic); b.appendChild(tx);
     var luces = el('span', 'luces', null, { 'aria-hidden': 'true' });
-    for (var i = 0; i < 4; i++) luces.appendChild(el('i'));
+    for (var i = 0; i < 4; i++) luces.appendChild(el('i', '', i + 1));
     fila.appendChild(b); fila.appendChild(luces); cont.appendChild(fila);
     b.addEventListener('click', alTocar);
     return {
@@ -42,7 +42,7 @@ window.TEO = window.TEO || {};
   // ---------------- Dibujos que siguen al sonido ----------------
   function crearVista(cont, tipo, leer) {
     if (!tipo) return { destruir: function () {} };
-    var c = el('canvas', 'vista', null, { 'aria-hidden': 'true' }); cont.appendChild(c);
+    var c = el('canvas', 'vista', null, { 'aria-hidden': 'true' }); cont.appendChild(c); cont.appendChild(el('p', 'leyenda-v', LEYENDA[tipo]));
     var g = c.getContext('2d'), vivo = true, hist = [], color = getComputedStyle(cont).getPropertyValue('--mod').trim() || '#5cc8ff';
     function cuadro() {
       if (!vivo) return;
@@ -92,6 +92,29 @@ window.TEO = window.TEO || {};
     requestAnimationFrame(cuadro);
     return { destruir: function () { vivo = false; } };
   }
+  // Números 1 2 3 4 arriba de la grilla
+  function numeros() { var n = el('div', 'r-numeros', null, { 'aria-hidden': 'true' }); for (var i = 0; i < 16; i++) n.appendChild(el('span', '', i % 4 ? '' : i / 4 + 1)); return n; }
+  // Grilla que solo se mira: muestra el patrón de una escena y por dónde va
+  T.grilla = function (cont, filas) {
+    var caja = el('div', 'rejilla mira'), celdas = []; cont.appendChild(caja);
+    filas.forEach(function (f, k) {
+      var fila = el('div', 'r-fila'), p = el('div', 'r-pasos', null, { 'aria-hidden': 'true' }); celdas[k] = [];
+      if (f[1]) fila.appendChild(el('span', 'r-nombre', f[1])); if (!k) fila.appendChild(numeros());
+      for (var i = 0; i < 16; i++) { var c = el('span', 'celda' + (i % 4 ? '' : ' fuerte')); celdas[k].push(c); p.appendChild(c); }
+      fila.appendChild(p); caja.appendChild(fila);
+    });
+    return {
+      poner: function (P) { filas.forEach(function (f, k) { celdas[k].forEach(function (c, i) { c.classList.toggle('on', /[xo]/.test((P[f[0]] || '')[i] || '')); }); }); },
+      paso: function (n) { celdas.forEach(function (F) { F.forEach(function (c, i) { c.classList.toggle('ahora', n >= 0 && i === n % 16); }); }); }
+    };
+  };
+  var LEYENDA = {
+    onda: 'El dibujo es la vibración del sonido, vista muy de cerca.',
+    filtro: 'Izquierda: grave. Derecha: agudo. Donde la línea cae, el sonido se quita.',
+    adsr: 'La vida de una nota, de izquierda a derecha. Más alto es más volumen.',
+    nivel: 'Cada barra es el volumen en un instante. Más alta, más fuerte.'
+  };
+
   T.crearVista = crearVista;
   T.botonPlay = botonPlay;
   T.el = el;
@@ -107,7 +130,7 @@ window.TEO = window.TEO || {};
       var k = f[0], celdas = [], melodica = k === 'bajo';
       if (!melodica) { var pat = String(E.p[k] || ''); E.p[k] = []; for (var j = 0; j < 16; j++) E.p[k].push(pat[j] || '.'); }
       var fila = el('div', 'r-fila'), pasos = el('div', 'r-pasos', null, { role: 'group', 'aria-label': f[1] });
-      fila.appendChild(el('span', 'r-nombre', f[1]));
+      fila.appendChild(el('span', 'r-nombre', f[1])); if (f === D.filas[0]) fila.appendChild(numeros());
       for (var i = 0; i < 16; i++) (function (i) {
         var b = el('button', 'celda' + (i % 4 === 0 ? ' fuerte' : ''), null, { type: 'button', 'aria-label': f[1] + ', casilla ' + (i + 1) });
         if (fijas.indexOf(k) >= 0) b.disabled = true;
@@ -123,6 +146,7 @@ window.TEO = window.TEO || {};
       })(i);
       fila.appendChild(pasos); caja.appendChild(fila); filas[k] = celdas;
     });
+    cont.appendChild(el('p', 'leyenda-v', 'Se lee de izquierda a derecha y vuelve a empezar. El borde blanco es lo que suena ahora.'));
     function puesta(k, i) { return k === 'bajo' ? E.p[k].some(function (x) { return x[0] === i; }) : E.p[k][i] === 'x'; }
     function pintar() { Object.keys(filas).forEach(function (k) { filas[k].forEach(function (b, i) { var on = puesta(k, i); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }); }
     function revisar() {
@@ -151,7 +175,7 @@ window.TEO = window.TEO || {};
     var play = botonPlay(cont, principal);
     var DEF = { corte: 0.6, reso: 0.1, a: 0.01, d: 0.3, s: 0.6, r: 0.15 };
     var vista = crearVista(cont, D.vista, function (k) { return E.fx[k] != null ? E.fx[k] : DEF[k]; });
-    var caja = el('div', 'controles'), minimo = D.minimo || D.controles.length, vistos = [];
+    var caja = el('div', 'controles'),  minimo = D.minimo || D.controles.length, vistos = [];
     var entradas = D.controles.map(function (c, i) {
       var l = el('label', 'control'), cab = el('span', 'c-cab'), val = el('output', 'c-val');
       cab.appendChild(el('span', '', c.e)); cab.appendChild(val);
@@ -170,7 +194,7 @@ window.TEO = window.TEO || {};
       poner();
       return { r: r, poner: poner, c: c };
     });
-    cont.appendChild(caja);
+    cont.appendChild(caja); cont.appendChild(el('p', 'leyenda-v', 'Arrastra el círculo blanco hacia los lados. El ✓ aparece cuando ya lo exploraste.'));
     function principal() {
       if (A.sonando()) { A.parar(); play.estado(false); return; }
       A.tocar(E, { viva: true, paso: play.paso, corte: function () { play.estado(false); } }); play.estado(true);
@@ -252,7 +276,8 @@ window.TEO = window.TEO || {};
 
   // ---------------- Pads para conocer un sonido golpeándolo ----------------
   P.golpes = function (cont, D, op) {
-    var listo = unaVez(op.listo), caja = el('div', 'golpes'), n = {}, bs = [];
+    var listo = unaVez(op.listo), n = {}, bs = [], play = D.s ? botonPlay(cont, ritmo, D.boton) : null, caja = el('div', 'golpes');
+    function ritmo() { if (A.sonando()) { A.parar(); return; } A.tocar(D.s, { paso: play.paso, corte: function () { play.estado(false); } }); play.estado(true); }
     D.pads.forEach(function (x) {
       var b = el('button', 'golpe', null, { type: 'button' }), c = el('span', 'g-cuenta', '0 de ' + D.veces);
       b.appendChild(el('b', '', x[1])); b.appendChild(el('span', 'g-dice', '"' + x[2] + '"')); b.appendChild(c);
@@ -287,7 +312,7 @@ window.TEO = window.TEO || {};
       b.addEventListener('click', function () { alternar(x[0]); });
       bs[x[0]] = b; caja.appendChild(b);
     });
-    cont.appendChild(caja);
+    cont.appendChild(caja); cont.appendChild(el('p', 'leyenda-v', 'Con color: suena. Sin color: está apagado.'));
     function alternar(k) {
       on[k] = !on[k]; E.fx['mute.' + k] = on[k] ? 0 : 1; A.param('mute.' + k, on[k] ? 0 : 1);
       if (!A.sonando()) principal();
@@ -313,7 +338,7 @@ window.TEO = window.TEO || {};
       b.addEventListener('click', function () { desde(inicio[i]); });
       bs.push(b); caja.appendChild(b);
     });
-    cont.appendChild(caja);
+    cont.appendChild(caja); cont.appendChild(el('p', 'leyenda-v', 'Cada bloque es una parte de la canción. Más alto es más energía. Toca uno para saltar ahí.'));
     function marca(sec) { bs.forEach(function (b, i) { b.classList.toggle('on', i === sec); b.classList.toggle('vista-ya', vistas.indexOf(i) >= 0); }); }
     function desde(c) {
       A.tocar(D.s, { desde: c, paso: function (n, sec) {
