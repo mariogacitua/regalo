@@ -230,7 +230,7 @@ body {
 #ded-texto { white-space: pre-line; }
 .dedicatoria cite { display: block; margin-top: 8px; color: var(--oro); font-style: normal; font-weight: 600; text-align: right; }
 
-.opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.opciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .opcion {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 18px 12px; border-radius: 12px; text-decoration: none; color: var(--texto);
@@ -241,6 +241,7 @@ body {
 .opcion:nth-child(1) { animation-delay: .5s; }
 .opcion:nth-child(2) { animation-delay: .62s; }
 .opcion:nth-child(3) { animation-delay: .74s; }
+.opcion:nth-child(4) { animation-delay: .86s; }
 .opcion:hover, .opcion:focus-visible { transform: translateY(-3px); border-color: #4a5160; box-shadow: 0 10px 24px -12px #000; outline: none; }
 .opcion.destacada { border-color: var(--acento); background: linear-gradient(180deg, #ff5a361f, var(--panel-2)); }
 .o-icono { font-size: 28px; }

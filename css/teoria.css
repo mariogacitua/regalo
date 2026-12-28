@@ -1,0 +1,164 @@
+/* ================= Teoría (usa los tokens de estilos.css) ================= */
+/* --mod es el color del módulo: lo pone app.js. Una columna, letra grande, una cosa a la vez. */
+.teoria [hidden] { display: none !important; }
+.teoria main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; --mod: #ff7a59; }
+.teoria a.btn { text-decoration: none; display: inline-block; }
+.teoria h1 { font-size: clamp(26px, 4.6vw, 36px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+.teoria h1:focus { outline: none; }
+.teoria :is(button, a, input, summary):focus-visible { outline: 3px solid var(--mod, var(--acento-2)); outline-offset: 2px; }
+.teoria .suave { color: var(--texto-2); }
+.teoria p { margin: 0 0 10px; }
+.teoria main .btn { min-height: 44px; padding: 8px 16px; border-radius: 10px; }
+.teoria main .btn.suave { background: transparent; border-color: transparent; }
+.teoria main .btn.suave:hover { border-color: var(--borde); }
+.teoria main .btn.primario { background: var(--mod); border-color: var(--mod); color: #14161a; }
+.teoria main .btn.grande { font-size: 18px; padding: 12px 26px; min-height: 52px; font-weight: 700; }
+
+/* ----- Mapa ----- */
+.seguir-caja { padding: 30px 28px; border-radius: 18px; background: color-mix(in srgb, var(--mod) 13%, var(--panel)); }
+.seguir-caja .btn { margin-top: 10px; }
+.avance { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; color: var(--texto-2); }
+.avance-barra { flex: 1; height: 10px; border-radius: 5px; background: var(--panel-2); overflow: hidden; }
+.avance-barra i { display: block; height: 100%; background: var(--ok); border-radius: 5px; }
+.extras { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.modulo { border-top: 1px solid var(--borde); }
+.modulo summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px; cursor: pointer; list-style: none; }
+.modulo summary::-webkit-details-marker { display: none; }
+.modulo summary::before { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--mod); border-width: 0 3px 3px 0; transform: rotate(-45deg); transition: transform .15s; }
+.modulo[open] summary::before { transform: rotate(45deg); }
+.m-texto { flex: 1; display: flex; flex-direction: column; }
+.m-texto b { font-size: 18px; }
+.m-texto small { color: var(--texto-2); font-size: 14px; }
+.m-cuenta { color: var(--texto-2); font-size: 14px; white-space: nowrap; }
+.m-cuenta.completa { color: var(--ok); }
+.modulo ol { list-style: none; margin: 0 0 14px; padding: 0 0 0 21px; }
+.modulo li button {
+  width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px;
+  background: none; border: 0; border-radius: 10px; color: var(--texto); padding: 8px 12px; cursor: pointer;
+}
+.modulo li button:hover { background: var(--panel-2); }
+.modulo li button.actual { background: var(--panel-2); font-weight: 700; }
+.modulo .marca { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--borde); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #0b1a10; }
+.modulo .actual .marca { border-color: var(--mod); }
+.modulo .hecha .marca { background: var(--ok); border-color: var(--ok); }
+.modulo .hecha { color: var(--texto-2); }
+.pie { color: var(--texto-2); font-size: 14px; border-top: 1px solid var(--borde); padding-top: 16px; }
+
+/* ----- Lección ----- */
+.l-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.pasos-nav { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: 1; margin: 0; padding: 0; }
+.pasos-nav button { width: 100%; background: none; border: 0; border-top: 5px solid var(--panel-2); color: var(--texto-2); padding: 8px 2px; font-size: 14px; cursor: pointer; min-height: 44px; }
+.pasos-nav .ya button { border-color: color-mix(in srgb, var(--mod) 50%, var(--panel-2)); }
+.pasos-nav .ahora button { border-color: var(--mod); color: var(--texto); font-weight: 700; }
+.teoria .l-nombre { margin-bottom: 4px; }
+.texto { font-size: 19px; line-height: 1.5; max-width: 60ch; }
+.nota-s { min-height: 3em; font-size: 18px; margin-top: 16px !important; }
+.l-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--borde); }
+.l-pie.fin { flex-direction: column; align-items: flex-start; }
+.logro { flex: 1 1 260px; margin: 0 !important; font-size: 17px; min-height: 1.5em; }
+.l-pie.fin .logro { flex: none; }
+.logro.si { color: var(--ok); font-weight: 600; }
+.fila-b { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.opciones-s, .respuestas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+.sonido, .respuesta, .capa {
+  min-height: 64px; padding: 12px 16px; border-radius: 14px; font-size: 18px; font-weight: 600; cursor: pointer;
+  background: var(--panel-2); color: var(--texto); border: 2px solid var(--borde);
+}
+.sonido { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.s-ic { color: var(--mod); width: 1.1em; }
+.sonido:hover, .respuesta:hover:enabled, .capa:hover { border-color: var(--mod); }
+.sonido.oida { border-color: color-mix(in srgb, var(--mod) 45%, var(--borde)); }
+.sonido.on { background: var(--mod); border-color: var(--mod); color: #14161a; }
+.sonido.on .s-ic { color: inherit; }
+.respuesta.bien { background: var(--ok); border-color: var(--ok); color: #0b1a10; }
+.respuesta.casi { opacity: .45; cursor: default; }
+
+/* ----- Ejercicios ----- */
+.pieza { margin-top: 18px; }
+.play-fila { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.play { min-height: 52px; min-width: 150px; padding: 10px 22px; border-radius: 26px; font-size: 17px; font-weight: 700; cursor: pointer; background: var(--texto); color: #14161a; border: 0; display: flex; gap: 10px; align-items: center; justify-content: center; }
+.play.on { background: var(--panel-2); color: var(--texto); box-shadow: inset 0 0 0 2px var(--mod); }
+.luces { display: flex; gap: 8px; }
+.luces i { width: 14px; height: 14px; border-radius: 50%; background: var(--panel-2); }
+.luces i.on { background: var(--mod); }
+.vista { display: block; width: 100%; height: 130px; background: var(--panel); border-radius: 12px; margin: 16px 0; }
+
+.rejilla { display: flex; flex-direction: column; gap: 14px; }
+.r-nombre { display: block; font-weight: 600; margin-bottom: 6px; }
+.r-pasos { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; }
+.celda { height: 48px; padding: 0; border-radius: 7px; border: 2px solid transparent; background: var(--panel-2); cursor: pointer; }
+.celda.fuerte { background: #353b47; }
+.celda.meta { border: 2px dashed var(--mod); }
+.celda.on { background: var(--mod); border-style: solid; border-color: var(--mod); }
+.celda:disabled { cursor: default; opacity: .55; }
+.celda.ahora { box-shadow: 0 0 0 2px #fff; }
+
+.controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 28px; margin-top: 8px; }
+.c-cab { display: flex; justify-content: space-between; font-weight: 600; font-size: 17px; }
+.c-val { color: var(--mod); font-variant-numeric: tabular-nums; }
+.control input { width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.control input::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--mod) var(--x, 50%), var(--panel-2) var(--x, 50%)); }
+.control input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: var(--texto); border: 0; }
+.control input::-moz-range-track { height: 10px; border-radius: 5px; background: var(--panel-2); }
+.control input::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--mod); }
+.control input::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--texto); border: 0; }
+.control.hecho .c-cab span::after { content: " ✓"; color: var(--ok); }
+
+.piano { position: relative; display: flex; height: 190px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.nota-t { padding: 0 0 10px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-weight: 700; font-size: 14px; color: #14161a; }
+.nota-t span { pointer-events: none; }
+.nota-t.blanca { flex: 1 1 0; min-width: 0; background: #e9ebef; border: 1px solid #14161a; border-radius: 0 0 8px 8px; }
+.nota-t.negra { position: absolute; top: 0; width: 4.4%; height: 60%; transform: translateX(-50%); background: #14161a; border: 1px solid #14161a; border-radius: 0 0 6px 6px; z-index: 1; font-size: 11px; }
+.nota-t.blanca.marca { background: color-mix(in srgb, var(--mod) 38%, #fff); }
+.nota-t.negra.marca { background: color-mix(in srgb, var(--mod) 55%, #14161a); color: #fff; }
+.nota-t.casa { background: var(--mod) !important; }
+.nota-t.on { background: #fff !important; box-shadow: inset 0 -12px 0 var(--mod); }
+.nota-t.negra.on { color: #14161a; }
+.piano-estado { margin: 14px 0 !important; color: var(--texto-2); font-size: 17px; }
+
+.capas { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.capa.on { background: var(--mod); border-color: var(--mod); color: #14161a; }
+
+.linea { display: flex; gap: 6px; }
+.parte { flex: 1 1 0; min-width: 0; padding: 0 0 8px; background: none; border: 0; color: var(--texto-2); cursor: pointer; font-size: 15px; }
+.p-hueco { display: flex; align-items: flex-end; height: 120px; background: var(--panel); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.p-barra { width: 100%; background: color-mix(in srgb, var(--mod) 35%, var(--panel-2)); }
+.parte.vista-ya .p-barra { background: color-mix(in srgb, var(--mod) 65%, var(--panel-2)); }
+.parte.on { color: var(--texto); font-weight: 700; }
+.parte.on .p-barra { background: var(--mod); }
+
+.palabras { margin: 18px 0; }
+.palabras dt { font-weight: 700; font-size: 18px; }
+.palabras dd { margin: 0 0 14px; color: var(--texto-2); font-size: 17px; }
+.dicc button { background: none; border: 0; padding: 6px 0; color: var(--texto); font-weight: 700; font-size: 18px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--borde); text-underline-offset: 4px; text-align: left; }
+.en-estudio { background: var(--panel); border-radius: 12px; padding: 14px 18px; }
+
+@media (max-width: 620px) {
+  .teoria .barra { position: static; }
+  .teoria main { padding: 18px 14px 40px; }
+  .seguir-caja { padding: 22px 18px; }
+  .r-pasos { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .piano { height: 150px; }
+  .nota-t { font-size: 10px; }
+  .nota-t.negra { font-size: 0; width: 5%; }
+  .l-cab { flex-direction: column; align-items: stretch; gap: 6px; }
+  .l-cab > .btn { align-self: flex-start; }
+  .parte { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .teoria * { transition: none !important; } }
+
+/* ----- Palabras que suenan ----- */
+.voz { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted var(--mod); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.voz:hover { color: var(--mod); }
+.ficha-voz { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--panel); border-radius: 12px; padding: 12px 16px; margin: 10px 0 14px; font-size: 17px; }
+.recordar { margin-top: 14px !important; color: var(--texto-2); font-size: 16px; }
+.recordar .voz { color: var(--texto); font-weight: 600; padding: 8px 6px; }
+
+.golpes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.golpe { min-height: 150px; border-radius: 16px; background: var(--panel-2); border: 2px solid var(--borde); color: var(--texto); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 19px; touch-action: manipulation; }
+.g-dice { font-size: 24px; color: var(--mod); font-weight: 700; }
+.g-cuenta { font-size: 14px; color: var(--texto-2); }
+.golpe.hecho { border-color: var(--ok); }
+.golpe.on { background: var(--mod); color: #14161a; }
+.golpe.on span { color: inherit; }

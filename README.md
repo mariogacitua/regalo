@@ -38,6 +38,22 @@ Supr (borrar), 1–4 (paneles).
 Es un sitio estático: se puede abrir con doble clic, con el lanzador (`localhost`) o publicar tal cual en cualquier
 hosting con HTTPS. Necesita Chrome o Edge (Web MIDI). Para grabar audio el navegador pedirá permiso de micrófono.
 
+## Teoría para hacer música electrónica (`teoria.html`)
+
+35 lecciones muy cortas en 7 módulos: los sonidos, ritmo, notas, acordes y melodía, sonido, mezcla y canción.
+Todas tienen los mismos 4 pasos (Escucha, Toca, Adivina, Te llevas) y una sola idea.
+Se guarda en el paso exacto. Funciona con mouse o teclado del computador, y con el MPK si está conectado.
+Incluye un repaso de 3 preguntas y un diccionario con las palabras de las lecciones hechas.
+
+```
+teoria.html               página
+css/teoria.css            estilos
+js/teoria/lecciones.js    textos, sonidos y metas de cada lección     ← para editar el curso
+js/teoria/audio.js        motor: bucles, laboratorio de sinte, efectos y sidechain
+js/teoria/piezas.js       ejercicios (pasos, perillas, teclado, capas, línea de tiempo)
+js/teoria/app.js          mapa, navegación, repaso, diccionario y progreso
+```
+
 ## Curso: de cero a tu primera canción (`curso.html`)
 
 Curso interactivo de 19 lecciones en 4 módulos. Detecta en vivo lo que tocas en el MPK y marca solas
