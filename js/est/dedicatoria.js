@@ -1,7 +1,6 @@
 /*
  * est/dedicatoria.js
- * Mensaje personal que aparece en la bienvenida del estudio (la primera vez que se abre)
- * y en la nota que se abre desde el pie de la página de inicio (inicio.html).
+ * Mensaje personal de la nota que se abre desde el pie de la página de inicio (inicio.html).
  * Escribe aquí tu dedicatoria. Si "texto" queda vacío, no se muestra nada.
  * Cada línea de la lista es un párrafo. Lo que va entre ** y ** sale en negrita.
  */

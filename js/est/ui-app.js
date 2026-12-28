@@ -408,12 +408,10 @@ window.EST = window.EST || {};
     '</div>';
   }
   function dialogoBienvenida() {
-    var d = E.DEDICATORIA || {};
     dialogo(
       '<div class="bienvenida">' +
         '<div class="b-logo">🎹</div>' +
         '<h2>¡Bienvenida a tu estudio!</h2>' +
-        (d.texto ? '<blockquote class="dedicatoria">' + E.esc(d.texto).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>') + (d.de ? '<cite>— ' + E.esc(d.de) + '</cite>' : '') + '</blockquote>' : '') +
         '<p>Aquí creas canciones completas con tu MPK Mini: graba ritmos con los pads, bajos y melodías con las teclas, ' +
         'tu voz o tu guitarra con un micrófono. Luego mezcla, ponle efectos y exporta tu canción.</p>' +
         '<h4>¿Cómo quieres empezar?</h4>' + tarjetasInicio() +

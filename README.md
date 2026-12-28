@@ -27,7 +27,6 @@ Para crear y grabar música con el MPK después del curso. Todo en español y pe
   para llevarlo a otro computador. Abre también el `.mpk.json` del curso.
 - **Traer la canción del curso** (y los samples de sus pads) con un clic en la bienvenida.
 - **Exportar**: WAV de la canción o del ciclo, cada pista por separado, MIDI y el proyecto completo.
-- **Dedicatoria**: escribe un mensaje en `js/est/dedicatoria.js` y aparecerá en la bienvenida y en la nota de la página de inicio.
 
 Atajos: espacio (reproducir/parar), R (grabar), L (ciclo), K (metrónomo), Ctrl/Cmd+Z (deshacer), Ctrl/Cmd+D (duplicar clip),
 Supr (borrar), 1–4 (paneles).
@@ -128,7 +127,7 @@ js/samples.js       samples propios en los pads (IndexedDB)
 
 estudio.html        estudio completo
 css/estudio.css     estilos del estudio
-js/est/dedicatoria.js  mensaje de la bienvenida     ← para escribir la dedicatoria
+js/est/dedicatoria.js  nota de la página de inicio  ← para escribir la dedicatoria
 js/est/base.js         utilidades y eventos
 js/est/bd.js           almacenamiento (IndexedDB "mpk-estudio")
 js/est/sintes.js       batería, sintes y sampler     ← para agregar sonidos
