@@ -23,6 +23,7 @@ Para crear y grabar música con el MPK después del curso. Todo en español y pe
 - **Efectos** por pista y en la salida general: ecualizador, filtro, distorsión, compresor, eco, reverb, chorus, lo-fi.
 - **Perillas K1–K8** asignables (por defecto: brillo, resonancia, eco, reverb, volumen, paneo, filtro DJ, volumen general).
 - **Mis sonidos**: biblioteca de samples propios y grabaciones; se arrastran a pads o a la línea de tiempo.
+  **Importar carpeta** trae un pack completo y lo ordena por tipo según los nombres; salta repetidos y canciones completas.
 - **Proyectos**: se guardan solos en el navegador; varios proyectos; archivo `.mpkestudio` con todo (incluido el audio)
   para llevarlo a otro computador. Abre también el `.mpk.json` del curso.
 - **Traer la canción del curso** (y los samples de sus pads) con un clic en la bienvenida.
@@ -152,6 +153,7 @@ js/est/bd.js           almacenamiento (IndexedDB "mpk-estudio")
 js/est/sintes.js       batería, sintes y sampler     ← para agregar sonidos
 js/est/efectos.js      efectos
 js/est/proyecto.js     modelo de la canción, plantillas, deshacer, traer del curso
+js/est/ordenar.js      ordena los samples por tipo   ← para agregar palabras (kick, clap, hat…)
 js/est/biblioteca.js   "Mis sonidos" (samples y grabaciones)
 js/est/audio.js        mezcla, transporte, grabación MIDI/audio, exportar
 js/est/ui-*.js         interfaz: línea de tiempo, editor de notas, paneles, app

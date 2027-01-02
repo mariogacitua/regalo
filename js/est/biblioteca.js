@@ -29,6 +29,10 @@ window.EST = window.EST || {};
   }
   E.decodificar = decodificar;
 
+  var MAX_BYTES = 80 * 1024 * 1024;
+  var MAX_SAMPLE = 90;   // segundos: al importar en grupo, lo más largo se toma como canción completa
+  function huella(f) { return f.name + '|' + f.size; }
+
   function contar(origen) {
     return (infos || []).filter(function (x) { return x.origen === origen; }).length;
   }
@@ -44,11 +48,13 @@ window.EST = window.EST || {};
     info: function (id) { return (infos || []).filter(function (x) { return x.id === id; })[0] || null; },
     nombre: function (id) { var i = E.biblioteca.info(id); return i ? i.nombre : 'audio'; },
 
-    guardarCanales: function (canales, sr, nombre, origen, id) {
+    // extra: { grupo, huella } (ver ordenar.js)
+    guardarCanales: function (canales, sr, nombre, origen, id, extra) {
       id = id || E.uid();
       var i16 = canales.map(function (c) { return c instanceof Int16Array ? c : E.aInt16(c); });
       var info = { id: id, nombre: nombre || 'Sonido', origen: origen || 'archivo', creado: Date.now(),
         dur: i16[0].length / sr, picos: E.picos(i16, 600) };
+      if (extra) { info.grupo = extra.grupo; info.huella = extra.huella; }
       buffers[id] = crearBuffer(i16, sr);
       return E.biblioteca.lista().then(function () {
         return Promise.all([E.bd.put('audios', id, { sr: sr, canales: i16 }), E.bd.put('audiosInfo', id, info)]);
@@ -60,18 +66,50 @@ window.EST = window.EST || {};
       });
     },
 
-    importar: function (archivo) {
-      if (archivo.size > 80 * 1024 * 1024) return Promise.reject(new Error('"' + archivo.name + '" pesa más de 80 MB. Usa un archivo más corto.'));
+    // ruta: dónde estaba dentro de la carpeta importada (ayuda a ordenarlo). maxDur: segundos.
+    importar: function (archivo, ruta, maxDur) {
+      if (archivo.size > MAX_BYTES) return Promise.reject(new Error('"' + archivo.name + '" pesa más de 80 MB. Usa un archivo más corto.'));
       return archivo.arrayBuffer().then(decodificar).then(function (buf) {
         if (buf.duration > 15 * 60) throw new Error('"' + archivo.name + '" dura más de 15 minutos.');
+        if (maxDur && buf.duration > maxDur) { var largo = new Error('largo'); largo.largo = true; throw largo; }
         var canales = [];
         for (var c = 0; c < Math.min(2, buf.numberOfChannels); c++) canales.push(buf.getChannelData(c));
         var nombre = archivo.name.replace(/\.[^.]+$/, '');
-        return E.biblioteca.guardarCanales(canales, buf.sampleRate, nombre, 'archivo');
+        return E.biblioteca.guardarCanales(canales, buf.sampleRate, nombre, 'archivo', null,
+          { grupo: E.clasificarSonido(ruta || archivo.name), huella: huella(archivo) });
       }, function (e) {
         if (e && /pesa|dura/.test(e.message)) throw e;
         throw new Error('No se pudo leer "' + archivo.name + '". Prueba con WAV o MP3.');
       });
+    },
+
+    // Una carpeta o varios archivos: [{ archivo, ruta }]. Salta lo que no es audio, lo repetido y las
+    // canciones completas (las carpetas de Ableton traen la mezcla final). avance(hechos, total).
+    // Devuelve { nuevos: [id], repetidos, largos: [nombre], fallidos: [nombre], lleno }
+    importarVarios: function (lista, avance) {
+      var r = { nuevos: [], repetidos: 0, largos: [], fallidos: [], lleno: false };
+      var audios = lista.filter(function (x) { return E.esAudio(x.archivo); });
+      return E.biblioteca.lista().then(function () {
+        var vistos = {};
+        infos.forEach(function (i) { if (i.huella) vistos[i.huella] = 1; });
+        return audios.reduce(function (pr, x, n) {
+          return pr.then(function () {
+            if (r.lleno) return;
+            avance(n, audios.length);
+            var h = huella(x.archivo);
+            if (vistos[h]) { r.repetidos++; return; }
+            if (x.archivo.size > MAX_BYTES) { r.largos.push(x.archivo.name); return; }
+            return E.biblioteca.importar(x.archivo, x.ruta, MAX_SAMPLE).then(function (id) {
+              vistos[h] = 1; r.nuevos.push(id);
+              delete buffers[id];   // se vuelve a cargar al usarlo; un pack entero no cabe en memoria
+            }, function (e) {
+              if (e && e.largo) r.largos.push(x.archivo.name);
+              else if (e && e.name === 'QuotaExceededError') r.lleno = true;
+              else r.fallidos.push(x.archivo.name);
+            });
+          });
+        }, Promise.resolve());
+      }).then(function () { return r; });
     },
 
     // Desde bytes (por ejemplo, los samples del curso)
@@ -86,6 +124,11 @@ window.EST = window.EST || {};
     renombrar: function (id, nombre) {
       var i = E.biblioteca.info(id); if (!i) return Promise.resolve();
       i.nombre = nombre;
+      return E.bd.put('audiosInfo', id, i).then(function () { E.emit('biblioteca'); });
+    },
+    mover: function (id, grupo) {
+      var i = E.biblioteca.info(id); if (!i) return Promise.resolve();
+      i.grupo = grupo;
       return E.bd.put('audiosInfo', id, i).then(function () { E.emit('biblioteca'); });
     },
     borrar: function (id) {

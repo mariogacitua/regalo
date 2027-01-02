@@ -575,7 +575,8 @@ window.EST = window.EST || {};
       '<li>Arrastra una nota para moverla; su borde derecho cambia el largo.</li><li>Doble clic o clic derecho borra una nota.</li>' +
       '<li><b>Alinear a la rejilla</b> corrige notas que quedaron un poco fuera de tiempo.</li></ul>'],
     ['Sonidos y samples', '<p>En la pestaña <b>Instrumento</b> cambias el sonido de la pista elegida y lo moldeas con perillas: brillo, resonancia, ataque, cola…</p>' +
-      '<p>En <b>Mis sonidos</b> (a la izquierda) importas tus propios archivos WAV o MP3. Arrástralos a un pad de la batería, a la línea de tiempo, o crea un <b>Sampler</b> para tocarlos con las teclas.</p>'],
+      '<p>En <b>Mis sonidos</b> (a la izquierda) importas tus propios samples: archivos WAV o MP3 sueltos, o una <b>carpeta completa</b>. Quedan ordenados solos por tipo (kicks, claps, hats, bajos…) según su nombre; si uno quedó en el grupo equivocado, usa ⋯ → <b>Mover a otro grupo</b>. Tus archivos originales no se tocan.</p>' +
+      '<p>Arrástralos a un pad de la batería, a la línea de tiempo, o crea un <b>Sampler</b> para tocarlos con las teclas.</p>'],
     ['Grabar voz o guitarra', '<ol><li>Crea una <b>pista de audio</b> (＋ Añadir pista → Pista de audio).</li><li>En <b>Instrumento</b>, pulsa <b>Activar micrófono</b> y acepta el permiso.</li>' +
       '<li>Mira que el medidor se mueva al hablar o tocar.</li><li>Con la pista elegida, pulsa <b>●</b>. Usa audífonos para que el micrófono no grabe la música.</li></ol>'],
     ['Mezclar y efectos', '<p>En <b>Mezclador</b> ves todas las pistas: volumen, paneo (izquierda/derecha), <b>M</b> silencia, <b>S</b> deja sola.</p>' +

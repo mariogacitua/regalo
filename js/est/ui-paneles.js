@@ -62,7 +62,7 @@ window.EST = window.EST || {};
   // =====================================================================
   // Navegador de la izquierda
   // =====================================================================
-  var nav, navTab = 'sonidos';
+  var nav, navTab = 'sonidos', cerrados = {};   // cerrados: grupos plegados de Mis sonidos
   function renderNav() {
     if (!nav) return;
     E.$$('.nav-tabs button', nav).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === navTab); });
@@ -86,16 +86,18 @@ window.EST = window.EST || {};
         var curso = navTab === 'mios' && E.$('.nav-cuerpo', nav);
         if (!curso) return;
         curso.innerHTML =
-          '<div class="nav-acciones"><label class="btn primario">Importar audio…<input type="file" accept="audio/*,.wav,.mp3,.aif,.aiff,.ogg,.m4a,.flac" multiple data-n="importar" hidden></label>' +
+          '<div class="nav-acciones"><label class="btn primario">Importar carpeta…<input type="file" webkitdirectory multiple data-n="importar" hidden></label>' +
+          '<label class="btn">Archivos…<input type="file" accept="audio/*,.wav,.mp3,.aif,.aiff,.ogg,.m4a,.flac" multiple data-n="importar" hidden></label>' +
           '<button class="btn suave" data-n="curso" title="Trae los samples que cargaste en los pads del curso">Traer del curso</button></div>' +
-          '<p class="nav-ayuda">Arrastra un sonido a la línea de tiempo o a un pad de la batería. También puedes soltar archivos de tu computador aquí.</p>' +
-          (l.length ? l.map(function (x) {
+          '<p class="nav-ayuda">Arrastra un sonido a la línea de tiempo o a un pad de la batería. También puedes soltar aquí archivos o carpetas completas: se ordenan solos por tipo.</p>' +
+          (l.length ? E.agruparSonidos(l).map(function (g) {
+            return '<details class="grupo-son" data-grupo="' + g.id + '"' + (cerrados[g.id] ? '' : ' open') + '><summary>' + g.icono + ' ' + g.nombre + ' <small>' + g.sonidos.length + '</small></summary>' + g.sonidos.map(function (x) {
             return '<div class="sonido" draggable="true" data-id="' + x.id + '" title="Arrástralo a una pista o a un pad">' +
               '<button class="mini-b" data-n="oir" title="Escuchar">▶</button>' +
               '<span class="s-icono">' + (x.origen === 'grabacion' ? '🎤' : '📁') + '</span>' +
-              '<span class="s-nombre">' + E.esc(x.nombre) + '</span><small>' + E.segundosTexto(x.dur) + '</small>' +
+              '<span class="s-nombre" title="' + E.esc(x.nombre) + '">' + E.esc(x.nombre) + '</span><small>' + E.segundosTexto(x.dur) + '</small>' +
               '<button class="mini-b" data-n="menu" title="Opciones">⋯</button></div>';
-          }).join('') : '<div class="nav-vacio">Todavía no tienes sonidos propios.<br>Importa un WAV o MP3, o graba con el micrófono en una pista de audio.</div>');
+          }).join('') + '</details>'; }).join('') : '<div class="nav-vacio">Todavía no tienes sonidos propios.<br>Importa una carpeta con samples, un WAV o un MP3, o graba con el micrófono en una pista de audio.</div>');
       });
     }
   }
@@ -137,6 +139,7 @@ window.EST = window.EST || {};
       case 'oir': E.probarAudio(so.dataset.id); break;
       case 'menu': menuSonido(so.dataset.id, b); break;
       case 'curso': traerSamplesCurso(); break;
+      case 'cerrar-aviso': avisoNav(''); break;
     }
   }
   function traerSamplesCurso() {
@@ -162,6 +165,10 @@ window.EST = window.EST || {};
       { texto: 'Tocarlo con las teclas (sampler)', fn: function () { E.audio.cargar(id); E.agregarPista('sampler', id); } },
       { texto: 'Cambiar nombre', fn: function () {
         A().pedirTexto('Nombre del sonido', E.biblioteca.nombre(id)).then(function (v) { if (v) E.biblioteca.renombrar(id, v.slice(0, 50)).then(function () { E.linea.render(); }); });
+      } },
+      { texto: 'Mover a otro grupo', fn: function () {
+        A().elegir('¿En qué grupo va "' + E.biblioteca.nombre(id) + '"?', E.GRUPOS_SONIDO.map(function (g) { return { valor: g.id, texto: g.icono + ' ' + g.nombre }; }))
+          .then(function (g) { if (g) { delete cerrados[g]; E.biblioteca.mover(id, g); } });
       } },
       { texto: 'Descargar como WAV', fn: function () { E.audio.cargar(id).then(function (b) { if (b) E.descargar(E.audio.wav(b), E.nombreArchivo(E.biblioteca.nombre(id), 'wav')); }); } },
       { texto: 'Borrar de mis sonidos', peligro: true, fn: function () {
@@ -228,9 +235,9 @@ window.EST = window.EST || {};
       E.biblioteca.lista().then(function (l) {
         panelInstr.innerHTML = cab + '</div>' +
           '<div class="sampler">' +
-          (l.length ? '<label class="campo">Sonido <select data-i="sample"><option value="">— elige uno —</option>' + l.map(function (x) {
+          (l.length ? '<label class="campo">Sonido <select data-i="sample"><option value="">— elige uno —</option>' + E.agruparSonidos(l).map(function (g) { return '<optgroup label="' + g.nombre + '">' + g.sonidos.map(function (x) {
             return '<option value="' + x.id + '"' + (x.id === ins.sample ? ' selected' : '') + '>' + E.esc(x.nombre) + '</option>';
-          }).join('') + '</select></label>' : '<p>Primero importa un sonido en "Mis sonidos" (a la izquierda).</p>') +
+          }).join('') + '</optgroup>'; }).join('') + '</select></label>' : '<p>Primero importa un sonido en "Mis sonidos" (a la izquierda).</p>') +
           '<label class="campo">Nota original <select data-i="raiz">' + rangoNotas(36, 84).map(function (n) {
             return '<option value="' + n + '"' + (n === (ins.raiz || 60) ? ' selected' : '') + '>' + E.nombreNota(n) + '</option>';
           }).join('') + '</select></label>' +
@@ -318,7 +325,9 @@ window.EST = window.EST || {};
   function elegirSampleParaPad(t, pad) {
     E.biblioteca.lista().then(function (l) {
       if (!l.length) { A().aviso('Primero importa un sonido en "Mis sonidos" (panel de la izquierda).', 'info'); return; }
-      A().elegir('¿Qué sonido va en el pad ' + (pad % 8 + 1) + (pad >= 8 ? ' (banco B)' : '') + '?', l.map(function (x) { return { valor: x.id, texto: x.nombre + ' · ' + E.segundosTexto(x.dur) }; }))
+      A().elegir('¿Qué sonido va en el pad ' + (pad % 8 + 1) + (pad >= 8 ? ' (banco B)' : '') + '?', [].concat.apply([], E.agruparSonidos(l).map(function (g) {
+        return g.sonidos.map(function (x) { return { valor: x.id, texto: g.icono + ' ' + x.nombre + ' · ' + E.segundosTexto(x.dur) }; });
+      })))
         .then(function (id) { if (id) asignarPad(t, pad, id); });
     });
   }
@@ -556,12 +565,15 @@ window.EST = window.EST || {};
   E.paneles = {
     crear: function () {
       nav = E.$('#navegador');
-      nav.innerHTML = '<div class="nav-tabs"><button data-tab="sonidos" class="on">Sonidos</button><button data-tab="mios">Mis sonidos</button></div><div class="nav-cuerpo"></div>';
+      nav.innerHTML = '<div class="nav-tabs"><button data-tab="sonidos" class="on">Sonidos</button><button data-tab="mios">Mis sonidos</button></div><div class="nav-aviso" hidden></div><div class="nav-cuerpo"></div>';
+      nav.addEventListener('toggle', function (e) {
+        var g = e.target.dataset.grupo; if (g) cerrados[g] = !e.target.open;
+      }, true);
       nav.addEventListener('click', navClic);
       nav.addEventListener('change', function (e) {
         if (e.target.dataset.n !== 'importar') return;
         var fs = Array.prototype.slice.call(e.target.files); e.target.value = '';
-        importarVarios(fs);
+        importarVarios(fs.map(function (f) { return { archivo: f, ruta: f.webkitRelativePath || f.name }; }));
       });
       nav.addEventListener('dragstart', function (e) {
         var s = e.target.closest('.sonido'); if (!s) return;
@@ -577,8 +589,9 @@ window.EST = window.EST || {};
       nav.addEventListener('drop', function (e) {
         if (!e.dataTransfer.files.length) return;
         e.preventDefault(); nav.classList.remove('soltar');
+        var leer = E.archivosSoltados(e.dataTransfer);
         navTab = 'mios'; renderNav();
-        importarVarios(Array.prototype.slice.call(e.dataTransfer.files));
+        leer.then(importarVarios, function () { A().aviso('No pude leer esa carpeta. Prueba con el botón "Importar carpeta…".', 'error'); });
       });
 
       panelInstr = E.$('#panel-instrumento'); panelFx = E.$('#panel-efectos'); panelMez = E.$('#panel-mezclador');
@@ -613,18 +626,39 @@ window.EST = window.EST || {};
         renderPerillas();
       });
       renderNav(); renderPerillas();
-      E.on('biblioteca', function () { if (navTab === 'mios') renderNav(); });
+      E.on('biblioteca', function () { if (navTab === 'mios' && !importando) renderNav(); });
       E.on('mic', function () { if (A().panel() === 'instrumento') renderInstr(); });
     },
     renderInstr: renderInstr, renderFx: renderFx, renderMez: renderMez, renderNav: renderNav,
     verMios: function () { navTab = 'mios'; renderNav(); },
     fxDeMaster: function (on) { fxMaster = on; }
   };
-  function importarVarios(fs) {
-    if (!fs.length) return;
-    A().aviso('Importando ' + fs.length + ' archivo(s)…', 'info');
-    fs.reduce(function (pr, f) {
-      return pr.then(function () { return E.biblioteca.importar(f).catch(function (er) { A().aviso(er.message, 'error'); }); });
-    }, Promise.resolve()).then(function () { A().aviso('Listo. Tus sonidos están en "Mis sonidos".', 'ok'); });
+  // Mensaje fijo sobre la lista (avance y resumen de la importación)
+  function avisoNav(html) { var el = E.$('.nav-aviso', nav); el.innerHTML = html; el.hidden = !html; }
+  function cuantos(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+
+  var importando = false;
+  function importarVarios(lista) {
+    if (!lista.length) return;
+    if (importando) { A().aviso('Espera a que termine la importación anterior.', 'info'); return; }
+    var n = lista.filter(function (x) { return E.esAudio(x.archivo); }).length;
+    if (!n) { A().aviso('Ahí no hay archivos de audio (WAV, MP3…).', 'info'); return; }
+    (n > 300 ? A().confirmar('Son ' + n + ' archivos de audio. Puede tardar varios minutos y ocupar bastante espacio. ¿Los importo?', 'Importar') : Promise.resolve(true)).then(function (si) {
+      if (!si) return;
+      importando = true;
+      E.biblioteca.importarVarios(lista, function (i, total) { avisoNav('Importando ' + (i + 1) + ' de ' + total + '…'); })
+        .then(function (r) { importando = false; renderNav(); avisoNav(resumen(r)); },
+          function () { importando = false; renderNav(); avisoNav(''); A().aviso('No se pudo terminar la importación.', 'error'); });
+    });
+  }
+  function resumen(r) {
+    function nombres(l) { return E.esc(l.slice(0, 5).join(', ')) + (l.length > 5 ? ' y ' + (l.length - 5) + ' más' : ''); }
+    var h = '<button class="mini-b" data-n="cerrar-aviso" title="Cerrar">✕</button><b>' +
+      (r.nuevos.length ? cuantos(r.nuevos.length, 'sonido nuevo, ordenado', 'sonidos nuevos, ordenados') + ' por tipo.' : 'No agregué sonidos nuevos.') + '</b>';
+    if (r.repetidos) h += '<br>' + cuantos(r.repetidos, 'ya lo tenías', 'ya los tenías') + '.';
+    if (r.largos.length) h += '<br>Salté canciones o audios largos: ' + nombres(r.largos) + '. Si quieres uno, arrástralo a la línea de tiempo.';
+    if (r.fallidos.length) h += '<br>No pude leer: ' + nombres(r.fallidos) + '. Conviértelos a WAV o MP3.';
+    if (r.lleno) h += '<br>Se acabó el espacio del navegador; el resto quedó fuera.';
+    return h;
   }
 })(window.EST);
