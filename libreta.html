@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPK Studio · Teoría con libreta</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/teoria.css">
+  <link rel="stylesheet" href="css/libreta.css">
+</head>
+<body class="teoria libreta">
+  <header class="barra">
+    <div class="titulo"><strong>MPK Studio</strong><span>Teoría para tu libreta</span></div>
+    <div class="acciones">
+      <span id="estado-midi" class="pill ok" hidden>MPK conectado</span>
+      <button id="btn-midi" class="btn">Conectar MPK (opcional)</button>
+      <a class="btn suave" href="curso.html">Curso del MPK</a>
+      <a class="btn suave" href="estudio.html">Estudio</a>
+    </div>
+  </header>
+
+  <main id="teoria"></main>
+  <noscript><p style="padding:20px">Este curso necesita JavaScript.</p></noscript>
+
+  <!-- Orden importa. lecciones.js y piezas.js se comparten con teoria.html; lo demás es propio de este curso -->
+  <script src="js/controles.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/mapeo.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/libreta/audio.js"></script>
+  <script src="js/teoria/lecciones.js"></script>
+  <script src="js/teoria/piezas.js"></script>
+  <script src="js/libreta/temas.js"></script>
+  <script src="js/libreta/historia.js"></script>
+  <script src="js/libreta/dibujos.js"></script>
+  <script src="js/libreta/app.js"></script>
+</body>
+</html>

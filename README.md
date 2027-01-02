@@ -34,6 +34,25 @@ Supr (borrar), 1–4 (paneles).
 Es un sitio estático: se puede abrir con doble clic, con el lanzador (`localhost`) o publicar tal cual en cualquier
 hosting con HTTPS. Necesita Chrome o Edge (Web MIDI). Para grabar audio el navegador pedirá permiso de micrófono.
 
+## Teoría con libreta (`libreta.html`)
+
+Curso para quien aprende escribiendo a mano: 50 temas en 3 niveles (básico, intermedio, avanzado) y 11 unidades.
+Cada tema es una página de una libreta de papel y tiene 4 pasos: Escucha, Anota, Practica, Recuerda.
+Incluye anécdotas de historia con su fuente, repaso por unidad, repaso de 3 preguntas y "Mi libreta".
+Es el que abren `inicio.html` y `curso.html`. El primer curso sigue en `teoria.html`, con su propio progreso.
+
+```
+libreta.html              página
+css/libreta.css           hoja de papel, dibujos y anécdotas (se suma a css/teoria.css)
+js/libreta/temas.js       los 50 temas: qué se anota, dibujo y pregunta   ← para editar el curso
+js/libreta/historia.js    anécdotas y fuentes
+js/libreta/dibujos.js     dibujos para copiar a mano
+js/libreta/audio.js       motor de js/teoria/audio.js más unísono y FM
+js/libreta/app.js         mapa, pasos, repasos y progreso
+```
+
+Comparte `js/teoria/lecciones.js` y `js/teoria/piezas.js` con el primer curso: un cambio ahí afecta a los dos.
+
 ## Teoría para hacer música electrónica (`teoria.html`)
 
 36 lecciones muy cortas en 7 módulos: los sonidos, ritmo, notas, acordes y melodía, sonido, mezcla y canción.
